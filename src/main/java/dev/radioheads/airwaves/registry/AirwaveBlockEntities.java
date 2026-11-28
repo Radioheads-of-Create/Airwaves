@@ -25,7 +25,7 @@ public final class AirwaveBlockEntities {
                     .register();
 
     public static final BlockEntityEntry<InsulatorBlockEntity> INSULATOR = Airwaves.registrate().blockEntity("insulator", InsulatorBlockEntity::new)
-            .validBlocks(AirwaveBlocks.ANDESITE_INSULATOR, AirwaveBlocks.BRASS_INSULATOR)
+            .validBlocks(AirwaveBlocks.ANDESITE_INSULATOR, AirwaveBlocks.BRASS_INSULATOR, AirwaveBlocks.SILVER_INSULATOR)
             .renderer(() -> CableRenderer::new)
             .register();
 

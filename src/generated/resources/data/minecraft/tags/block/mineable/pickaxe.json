@@ -12,6 +12,7 @@
     "airwaves:hf_transceiver",
     "airwaves:andesite_insulator",
     "airwaves:brass_insulator",
+    "airwaves:silver_insulator",
     "airwaves:amplifier",
     "airwaves:microphone",
     "airwaves:turtle_mic",
