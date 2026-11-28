@@ -10,7 +10,7 @@ public class HfTransceiverScenes {
         AirwaveSceneBuilder scene = new AirwaveSceneBuilder(builder);
         RadioWaveOverlay waves = new RadioWaveOverlay();
         scene.title("hf_transceiver", "HF Transceiver");
-        scene.configureBasePlate(0, 0, 9);
+        scene.configureBasePlate(0, 0, 7);
         scene.showBasePlate();
 
         scene.idle(10);
