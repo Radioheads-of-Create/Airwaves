@@ -8,7 +8,6 @@ import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.cable.CableType;
 import dev.radioheads.airwaves.api.content.item.*;
 import dev.radioheads.airwaves.api.data.CapacitorData;
-import dev.radioheads.airwaves.api.foil.FoilType;
 import dev.radioheads.airwaves.content.item.*;
 import dev.radioheads.airwaves.data.AirwaveMaterials;
 import dev.radioheads.airwaves.data.AirwaveTags;
@@ -112,10 +111,10 @@ public final class AirwaveItems {
 
 
     public static final ItemEntry<SpoolItem>
-        COPPER_SPOOL = registerSpool("copper"),
-        GOLD_SPOOL = registerSpool("gold"),
-        SILVER_SPOOL = registerSpool("silver"),
-        CREATIVE_SPOOL = registerSpool("creative");
+        COPPER_SPOOL = registerSpool("copper", AirwaveMaterials.COPPER),
+        GOLD_SPOOL = registerSpool("gold", AirwaveMaterials.GOLD),
+        SILVER_SPOOL = registerSpool("silver", AirwaveMaterials.SILVER),
+        CREATIVE_SPOOL = registerSpool("creative", AirwaveMaterials.CREATIVE);
 
     public static final ItemEntry<EmptySpoolItem>
             EMPTY_SPOOL = registerEmptySpool("empty");
@@ -137,15 +136,17 @@ public final class AirwaveItems {
         LARGE_CAPACITOR = registerCapacitor("large", 50);
 
     public static final ItemEntry<FoilItem>
-        COPPER_FOIL = registerFoil("copper", AirwaveMaterials.COPPER, AirwaveFoilTypes.COPPER),
-        GOLD_FOIL = registerFoil("gold", AirwaveMaterials.GOLD, AirwaveFoilTypes.GOLD),
-        SILVER_FOIL = registerFoil("silver", AirwaveMaterials.SILVER, AirwaveFoilTypes.SILVER),
-        MOSS_FOIL = registerFoil("moss", AirwaveMaterials.MOSS, AirwaveFoilTypes.MOSS),
-        CREATIVE_FOIL = registerFoil("creative", AirwaveMaterials.CREATIVE, AirwaveFoilTypes.CREATIVE);
+        COPPER_FOIL = registerFoil("copper", AirwaveMaterials.COPPER),
+        GOLD_FOIL = registerFoil("gold", AirwaveMaterials.GOLD),
+        SILVER_FOIL = registerFoil("silver", AirwaveMaterials.SILVER),
+        MOSS_FOIL = registerFoil("moss", AirwaveMaterials.MOSS),
+        CREATIVE_FOIL = registerFoil("creative", AirwaveMaterials.CREATIVE);
 
-    private static ItemEntry<SpoolItem> registerSpool(String path) {
+    private static ItemEntry<SpoolItem> registerSpool(String path, AirwaveMaterials material) {
         return Airwaves.registrate().item(path + "_spool", SpoolItem::new)
                 .properties(p -> p.component(AirwaveDataComponents.SPOOL_AMOUNT, 100))
+                .tag(material.spool)
+                .tag(AirwaveTags.Items.SPOOLS.tag)
                 .register();
     }
 
@@ -184,8 +185,8 @@ public final class AirwaveItems {
         return Airwaves.registrate().item(path, Item::new).tag(tag).register();
     }
 
-    private static ItemEntry<FoilItem> registerFoil(String path, AirwaveMaterials material, Supplier<FoilType> type) {
-        return Airwaves.registrate().item(path + "_foil", (p) -> new FoilItem(p, type))
+    private static ItemEntry<FoilItem> registerFoil(String path, AirwaveMaterials material) {
+        return Airwaves.registrate().item(path + "_foil", (p) -> new FoilItem(p, material.foilType))
                 .tag(material.foil)
                 .tag(AirwaveTags.Items.FOILS.tag)
                 .properties(p -> p.component(AirwaveDataComponents.FOIL_AMOUNT, 250))

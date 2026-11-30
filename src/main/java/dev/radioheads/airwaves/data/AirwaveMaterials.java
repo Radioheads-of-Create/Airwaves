@@ -1,11 +1,15 @@
 package dev.radioheads.airwaves.data;
 
 import dev.radioheads.airwaves.Airwaves;
+import dev.radioheads.airwaves.api.foil.FoilType;
+import dev.radioheads.airwaves.registry.AirwaveFoilTypes;
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+
+import java.util.function.Supplier;
 
 // Improvised from
 // https://github.com/cosmads/Chemica/blob/1.21.1/src/main/java/com/cosmads/chemica/data/ChemMaterial.java
@@ -42,6 +46,7 @@ public enum AirwaveMaterials {
     public final TagKey<Item> spool;
     public final TagKey<Item> cable;
     public final TagKey<Item> foil;
+    public final Supplier<FoilType> foilType;
 
     AirwaveMaterials() {
         this(true);
@@ -63,6 +68,7 @@ public enum AirwaveMaterials {
         this.spool = itemTag("spools/" + this.name);
         this.cable = selfItemTag("cables/" + this.name);
         this.foil = selfItemTag("foils/" + this.name);
+        this.foilType = AirwaveFoilTypes.get(this.name);
     }
 
     @Override

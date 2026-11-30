@@ -6,8 +6,38 @@
   "loops": 5,
   "results": [
     {
-      "chance": 0.7,
+      "chance": 120.0,
       "id": "airwaves:silver_precision_mechanism"
+    },
+    {
+      "chance": 8.0,
+      "id": "create:precision_mechanism"
+    },
+    {
+      "chance": 8.0,
+      "id": "create:iron_sheet"
+    },
+    {
+      "chance": 5.0,
+      "id": "create:electron_tube"
+    },
+    {
+      "chance": 3.0,
+      "id": "airwaves:silver_nugget"
+    },
+    {
+      "chance": 2.0,
+      "id": "create:rose_quartz"
+    },
+    {
+      "chance": 2.0,
+      "id": "create:crushed_raw_silver"
+    },
+    {
+      "id": "airwaves:silver_ingot"
+    },
+    {
+      "id": "minecraft:compass"
     }
   ],
   "sequence": [

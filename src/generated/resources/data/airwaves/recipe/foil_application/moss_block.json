@@ -1,0 +1,17 @@
+{
+  "type": "airwaves:foil_application",
+  "ingredients": [
+    {
+      "item": "minecraft:grass_block"
+    },
+    {
+      "item": "airwaves:moss_foil"
+    }
+  ],
+  "processing_time": 1,
+  "results": [
+    {
+      "id": "minecraft:moss_block"
+    }
+  ]
+}

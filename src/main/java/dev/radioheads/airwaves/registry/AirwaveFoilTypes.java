@@ -6,6 +6,8 @@ import dev.radioheads.airwaves.api.foil.FoilType;
 import dev.radioheads.airwaves.api.registry.foil.FoilTypeEntry;
 import dev.radioheads.airwaves.api.util.ColorUtil;
 
+import java.util.function.Supplier;
+
 public final class AirwaveFoilTypes {
     private AirwaveFoilTypes() {}
 
@@ -18,6 +20,17 @@ public final class AirwaveFoilTypes {
 
     private static <T extends FoilItem> FoilTypeEntry register(String name, int color) {
         return Airwaves.registrate().foilType(name, () -> new FoilType(color)).register();
+    }
+
+    public static Supplier<FoilType> get(String name) {
+        return switch (name.toLowerCase()) {
+            case "moss" -> MOSS;
+            case "creative" -> CREATIVE;
+            case "copper" -> COPPER;
+            case "gold" -> GOLD;
+            case "silver" -> SILVER;
+            default -> null;
+        };
     }
 
     public static void init() {}

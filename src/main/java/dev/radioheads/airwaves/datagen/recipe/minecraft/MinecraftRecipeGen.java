@@ -82,7 +82,7 @@ public class MinecraftRecipeGen extends RecipeProvider {
                 .unlockedBy("has_silver_ingot", has(AirwaveMaterials.SILVER.ingots))
                 .save(out);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.COPPER_ANTENNA_ROD)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.COPPER_ANTENNA_ROD, 8)
                 .pattern(" S ")
                 .pattern("SIS")
                 .pattern(" S ")

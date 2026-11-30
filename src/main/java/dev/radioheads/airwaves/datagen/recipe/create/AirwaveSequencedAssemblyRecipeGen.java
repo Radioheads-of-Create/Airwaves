@@ -21,15 +21,16 @@ public final class AirwaveSequencedAssemblyRecipeGen extends SequencedAssemblyRe
         super(output, registries, Airwaves.MOD_ID);
     }
 
-    GeneratedRecipe RESISTOR = create("resistor", b -> b
-            .loops(1)
-            .transitionTo(AirwaveItems.INCOMPLETE_RESISTOR)
-            .require(AirwaveMaterials.SILVER.wire)
-            .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_RESISTOR), Ingredient.of(ItemTags.COALS)))
-            .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_RESISTOR), Ingredient.of(Items.CLAY_BALL)))
-            .addOutput(AirwaveItems.RESISTOR, 0.9f)
-    ),
-        SPEAKER_CONE = create("speaker_cone", b -> b
+    GeneratedRecipe
+            RESISTOR = create("resistor", b -> b
+                .loops(1)
+                .transitionTo(AirwaveItems.INCOMPLETE_RESISTOR)
+                .require(AirwaveMaterials.SILVER.wire)
+                .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_RESISTOR), Ingredient.of(ItemTags.COALS)))
+                .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_RESISTOR), Ingredient.of(Items.CLAY_BALL)))
+                .addOutput(AirwaveItems.RESISTOR, 0.9f)
+            ),
+            SPEAKER_CONE = create("speaker_cone", b -> b
                 .loops(1)
                 .transitionTo(AirwaveItems.INCOMPLETE_SPEAKER_CONE)
                 .require(Items.PAPER)
@@ -37,26 +38,30 @@ public final class AirwaveSequencedAssemblyRecipeGen extends SequencedAssemblyRe
                 .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SPEAKER_CONE), Ingredient.of(AirwaveMaterials.COPPER.wire)))
                 .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SPEAKER_CONE), Ingredient.of(AirwaveMaterials.SILVER.plates)))
                 .addOutput(AirwaveItems.SPEAKER_CONE, 0.9f)
-        ),
-
-        TEST = create("test", b -> b
+            ),
+            TEST = create("test", b -> b
                 .loops(3)
                 .transitionTo(AirwaveItems.INCOMPLETE_SPEAKER_CONE)
                 .require(AirwaveMaterials.SILVER.ingots)
                 .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SPEAKER_CONE), Ingredient.of(Tags.Items.NUGGETS)))
                 .addStep(FoilApplicationRecipe::builder, d -> d.foilUsage(50).duration(30).withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SPEAKER_CONE), Ingredient.of(AirwaveMaterials.GOLD.foil)))
                 .addOutput(Items.DIORITE, 0.9f)
-
-        ),
-
-        SILVER_PRECISION_MECHANISM = create("silver_precision_mechanism", b -> b
-            .loops(5)
-            .transitionTo(AirwaveItems.INCOMPLETE_SILVER_PRECISION_MECHANISM)
-                .require(AllItems.PRECISION_MECHANISM)
+            ),
+            SILVER_PRECISION_MECHANISM = create("silver_precision_mechanism", b -> b.require(AllItems.PRECISION_MECHANISM)
+                .transitionTo(AirwaveItems.INCOMPLETE_SILVER_PRECISION_MECHANISM)
+                .addOutput(AirwaveItems.SILVER_PRECISION_MECHANISM, 120)
+                .addOutput(AllItems.PRECISION_MECHANISM.get(), 8)
+                .addOutput(AllItems.IRON_SHEET.get(), 8)
+                .addOutput(AllItems.ELECTRON_TUBE.get(), 5)
+                .addOutput(AirwaveItems.SILVER_NUGGET, 3)
+                .addOutput(AllItems.ROSE_QUARTZ.get(), 2)
+                .addOutput(AllItems.CRUSHED_SILVER.get(), 2)
+                .addOutput(AirwaveItems.SILVER_INGOT, 1)
+                .addOutput(Items.COMPASS, 1)
+                .loops(5)
                 .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SILVER_PRECISION_MECHANISM), Ingredient.of(AirwaveMaterials.SILVER.spool)))
-            .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SILVER_PRECISION_MECHANISM), Ingredient.of(AllItems.ELECTRON_TUBE)))
-            .addOutput(AirwaveItems.SILVER_PRECISION_MECHANISM, 0.7f)
-        );
+                .addStep(DeployerApplicationRecipe::new, d -> d.withItemIngredients(Ingredient.of(AirwaveItems.INCOMPLETE_SILVER_PRECISION_MECHANISM), Ingredient.of(AllItems.ELECTRON_TUBE)))
+            );
 
 
 }

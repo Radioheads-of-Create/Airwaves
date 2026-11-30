@@ -14,10 +14,17 @@ public final class AirwaveFoilApplicationGen extends FoilApplicationRecipeGen {
         super(output, registries, Airwaves.MOD_ID);
     }
 
-    GeneratedRecipe TEST = create("test", b -> b
+    GeneratedRecipe
+            GRASS_BLOCK = create("grass_block", b -> b
             .require(Items.DIRT)
-            .require(AirwaveItems.COPPER_FOIL)
+            .require(AirwaveItems.MOSS_FOIL)
             .output(Items.GRASS_BLOCK)
             .duration(1)
-    );
+            ),
+            MOSS_BLOCK = create("moss_block", b -> b
+                    .require(Items.GRASS_BLOCK)
+                    .require(AirwaveItems.MOSS_FOIL)
+                    .output(Items.MOSS_BLOCK)
+                    .duration(1)
+            );
 }
