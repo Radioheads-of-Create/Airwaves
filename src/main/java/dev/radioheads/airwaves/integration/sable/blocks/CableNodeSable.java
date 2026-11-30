@@ -7,7 +7,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Quaterniond;
 
 import javax.annotation.Nullable;
 
@@ -49,6 +48,10 @@ public class CableNodeSable {
 
     public static Vec3 toLocal(Level level, CableNode source, CableNode target) {
         return toLocal(level, source, toGlobal(level, target, target.anchor()));
+    }
+
+    public static boolean inSubLevel(Level level, CableNode node) {
+        return getNodeSubLevel(level, node) != null;
     }
 
     @Nullable

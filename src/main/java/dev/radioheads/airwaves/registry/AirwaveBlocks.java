@@ -212,7 +212,8 @@ public final class AirwaveBlocks {
 
     public static final BlockEntry<InsulatorBlock>
             ANDESITE_INSULATOR = registerInsulator("andesite"),
-            BRASS_INSULATOR = registerInsulator("brass");
+            BRASS_INSULATOR = registerInsulator("brass"),
+            SILVER_INSULATOR = registerInsulator("silver");
 
     private static BlockEntry<InsulatorBlock> registerInsulator(String material) {
         return Airwaves.registrate().block(material + "_insulator", InsulatorBlock::new)
