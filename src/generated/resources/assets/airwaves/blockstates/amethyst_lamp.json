@@ -1,0 +1,92 @@
+{
+  "variants": {
+    "facing=down,lit=false,powered=false": {
+      "model": "airwaves:block/amethyst_lamp",
+      "x": 180
+    },
+    "facing=down,lit=false,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_powered",
+      "x": 180
+    },
+    "facing=down,lit=true,powered=false": {
+      "model": "airwaves:block/amethyst_lamp_lit",
+      "x": 180
+    },
+    "facing=down,lit=true,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_lit_powered",
+      "x": 180
+    },
+    "facing=east,lit=false,powered=false": {
+      "model": "airwaves:block/amethyst_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_powered",
+      "y": 90
+    },
+    "facing=east,lit=true,powered=false": {
+      "model": "airwaves:block/amethyst_lamp_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_lit_powered",
+      "y": 90
+    },
+    "facing=north,lit=false,powered=false": {
+      "model": "airwaves:block/amethyst_lamp"
+    },
+    "facing=north,lit=false,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_powered"
+    },
+    "facing=north,lit=true,powered=false": {
+      "model": "airwaves:block/amethyst_lamp_lit"
+    },
+    "facing=north,lit=true,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_lit_powered"
+    },
+    "facing=south,lit=false,powered=false": {
+      "model": "airwaves:block/amethyst_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_powered",
+      "y": 180
+    },
+    "facing=south,lit=true,powered=false": {
+      "model": "airwaves:block/amethyst_lamp_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_lit_powered",
+      "y": 180
+    },
+    "facing=up,lit=false,powered=false": {
+      "model": "airwaves:block/amethyst_lamp"
+    },
+    "facing=up,lit=false,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_powered"
+    },
+    "facing=up,lit=true,powered=false": {
+      "model": "airwaves:block/amethyst_lamp_lit"
+    },
+    "facing=up,lit=true,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_lit_powered"
+    },
+    "facing=west,lit=false,powered=false": {
+      "model": "airwaves:block/amethyst_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_powered",
+      "y": 270
+    },
+    "facing=west,lit=true,powered=false": {
+      "model": "airwaves:block/amethyst_lamp_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,powered=true": {
+      "model": "airwaves:block/amethyst_lamp_lit_powered",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "airwaves:block/amethyst_lamp_back",
+    "east": "airwaves:block/amethyst_lamp_side",
+    "north": "airwaves:block/amethyst_lamp_side",
+    "south": "airwaves:block/amethyst_lamp_side",
+    "up": "airwaves:block/amethyst_lamp_front",
+    "west": "airwaves:block/amethyst_lamp_side"
+  }
+}

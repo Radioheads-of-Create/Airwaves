@@ -19,18 +19,18 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
-public class ChainCopperBulbBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<ChainCopperBulbBlock> CODEC = simpleCodec(ChainCopperBulbBlock::new);
+public class AmethystLampBlock extends HorizontalDirectionalBlock {
+    public static final MapCodec<AmethystLampBlock> CODEC = simpleCodec(AmethystLampBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
     @Override
-    protected MapCodec<? extends ChainCopperBulbBlock> codec() {
+    protected MapCodec<? extends AmethystLampBlock> codec() {
         return CODEC;
     }
 
-    public ChainCopperBulbBlock(Properties properties) {
+    public AmethystLampBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.defaultBlockState().setValue(LIT, Boolean.valueOf(false)).setValue(POWERED, Boolean.valueOf(false)).setValue(FACING, Direction.NORTH));
     }

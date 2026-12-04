@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "airwaves:chain_copper_bulb"
+          "name": "airwaves:amethyst_lamp"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "airwaves:blocks/chain_copper_bulb"
+  "random_sequence": "airwaves:blocks/amethyst_lamp"
 }

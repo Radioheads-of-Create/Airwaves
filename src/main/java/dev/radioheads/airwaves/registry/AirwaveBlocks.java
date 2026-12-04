@@ -13,7 +13,6 @@ import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.content.block.*;
 import dev.radioheads.airwaves.content.entity.block.TransmitterBlockEntity;
-import dev.radioheads.airwaves.content.item.ChainCopperBulbItem;
 import dev.radioheads.airwaves.content.item.OldModelNotCompleteYetBlockItem;
 import dev.radioheads.airwaves.content.item.RadioItem;
 import net.minecraft.core.Direction;
@@ -50,23 +49,35 @@ import static com.simibubi.create.foundation.data.TagGen.tagBlockAndItem;
 public final class AirwaveBlocks {
     private AirwaveBlocks() {}
 
-    public static final BlockEntry<ChainCopperBulbBlock> CHAIN_COPPER_BULB =
-            Airwaves.registrate().block("chain_copper_bulb", ChainCopperBulbBlock::new)
+    public static final BlockEntry<AmethystLampBlock> AMETHYST_LAMP =
+            Airwaves.registrate().block("amethyst_lamp", AmethystLampBlock::new)
                     .initialProperties(() -> Blocks.COPPER_BULB)
-                    .lang("Chain Copper Bulb")
+                    .lang("Amethyst Lamp")
                     .blockstate((ctx, prov) ->  prov.getVariantBuilder(ctx.get())
                             .forAllStates(state -> {
-                                boolean LIT = state.getValue(ChainCopperBulbBlock.LIT);
-                                boolean POWERED = state.getValue(ChainCopperBulbBlock.POWERED);
+                                boolean LIT = state.getValue(AmethystLampBlock.LIT);
+                                boolean POWERED = state.getValue(AmethystLampBlock.POWERED);
+                                Direction FACING = state.getValue(AmethystLampBlock.FACING);
 
-                                String name = "block/chain_copper_bulb" + (LIT ? "_lit" : "") + (POWERED ? "_powered" : "");
-                                ModelFile model = prov.models().cubeAll(name, prov.modLoc(name));
+                                String name1 = "block/amethyst_lamp";
+                                String name2 = (LIT ? "_lit" : "") + (POWERED ? "_powered" : "");
+                                ModelFile model = prov.models().cube(
+                                        name1 + name2,
+                                        prov.modLoc(name1 + "_back" + name2),
+                                        prov.modLoc(name1 + "_front" + name2),
+                                        prov.modLoc(name1 + "_side" + name2),
+                                        prov.modLoc(name1 + "_side" + name2),
+                                        prov.modLoc(name1 + "_side" + name2),
+                                        prov.modLoc(name1 + "_side" + name2)
+                                );
 
                                 return ConfiguredModel.builder()
                                         .modelFile(model)
+                                        .rotationX(FACING == Direction.DOWN ? 180 : 0)
+                                        .rotationY(FACING.getAxis().isVertical() ? 0 : (((int) FACING.toYRot()) + 180) % 360)
                                         .build();
                             }))
-                    .item(ChainCopperBulbItem::new)
+                    .item()
                     .build()
                     .register();
 
