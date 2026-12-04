@@ -59,7 +59,8 @@ public final class AirwaveBlocks {
                                 boolean LIT = state.getValue(ChainCopperBulbBlock.LIT);
                                 boolean POWERED = state.getValue(ChainCopperBulbBlock.POWERED);
 
-                                ModelFile model = prov.models().cubeAll("block/chain_copper_bulb" + (LIT ? "_lit" : "") + (POWERED ? "_powered" : ""), prov.modLoc("block/chain_copper_bulb" + (LIT ? "_lit" : "") + (POWERED ? "_powered" : "")));
+                                String name = "block/chain_copper_bulb" + (LIT ? "_lit" : "") + (POWERED ? "_powered" : "");
+                                ModelFile model = prov.models().cubeAll(name, prov.modLoc(name));
 
                                 return ConfiguredModel.builder()
                                         .modelFile(model)

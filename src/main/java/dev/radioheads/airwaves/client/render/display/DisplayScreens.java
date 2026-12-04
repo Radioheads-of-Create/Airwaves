@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.client.hf;
+package dev.radioheads.airwaves.client.render.display;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.radioheads.airwaves.Airwaves;
@@ -15,52 +15,62 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = Airwaves.MOD_ID, value = Dist.CLIENT)
-public final class HfTransceiverScreens {
+public final class DisplayScreens {
     private static final long IDLE_TICKS = 100L;
-    private static final Map<Long, Screen> SCREENS = new HashMap<>();
+    private static final Map<Key, Screen> SCREENS = new HashMap<>();
     private static long clock;
 
+    private record Key(String kind, long pos) {}
+
     private static final class Screen {
-        final DynamicTexture texture = new DynamicTexture(HfTransceiverDisplay.WIDTH, HfTransceiverDisplay.HEIGHT, false);
+        final DynamicTexture texture;
         final ResourceLocation location;
-        final int[] pixels = new int[HfTransceiverDisplay.WIDTH * HfTransceiverDisplay.HEIGHT];
-        HfTransceiverDisplay.Frame frame;
+        final int width;
+        final int height;
+        final int[] pixels;
+        Object state;
         long usedAt;
 
-        Screen(BlockPos pos) {
-            this.location = Airwaves.asResource("hf_transceiver_screen/" + Long.toHexString(pos.asLong()));
+        Screen(Key key, int width, int height) {
+            this.width = width;
+            this.height = height;
+            this.pixels = new int[width * height];
+            this.texture = new DynamicTexture(width, height, false);
+            this.location = Airwaves.asResource(key.kind() + "_screen/" + Long.toHexString(key.pos()));
             Minecraft.getInstance().getTextureManager().register(this.location, this.texture);
         }
 
-        void show(HfTransceiverDisplay.Frame frame) {
-            if (frame.equals(this.frame)) {
+        void update(Object newState, Consumer<int[]> painter) {
+            if (Objects.equals(newState, this.state)) {
                 return;
             }
-            this.frame = frame;
-            HfTransceiverDisplay.paint(this.pixels, frame);
+            painter.accept(this.pixels);
             NativeImage image = this.texture.getPixels();
             if (image == null) {
                 return;
             }
-            for (int y = 0; y < HfTransceiverDisplay.HEIGHT; y++) {
-                for (int x = 0; x < HfTransceiverDisplay.WIDTH; x++) {
-                    int argb = this.pixels[y * HfTransceiverDisplay.WIDTH + x];
+            for (int y = 0; y < this.height; y++) {
+                for (int x = 0; x < this.width; x++) {
+                    int argb = this.pixels[y * this.width + x];
                     int abgr = (argb & 0xFF00FF00) | (argb & 0xFF) << 16 | (argb >> 16) & 0xFF;
                     image.setPixelRGBA(x, y, abgr);
                 }
             }
             this.texture.upload();
+            this.state = newState;
         }
     }
 
-    private HfTransceiverScreens() {}
+    private DisplayScreens() {}
 
-    public static ResourceLocation show(BlockPos pos, HfTransceiverDisplay.Frame frame) {
-        Screen screen = SCREENS.computeIfAbsent(pos.asLong(), key -> new Screen(pos));
+    public static ResourceLocation show(String kind, BlockPos pos, int width, int height, Object state, Consumer<int[]> painter) {
+        Screen screen = SCREENS.computeIfAbsent(new Key(kind, pos.asLong()), key -> new Screen(key, width, height));
         screen.usedAt = clock;
-        screen.show(frame);
+        screen.update(state, painter);
         return screen.location;
     }
 
