@@ -191,6 +191,16 @@ publishing {
                 password = "${findProperty("kry.maven.token") ?: System.getenv("KRY_MAVEN_TOKEN")}"
             }
         }
+
+        maven {
+            name = "Cloudsmith"
+            url = uri("https://maven.cloudsmith.io/wolfieboy09/airwaves/")
+
+            credentials {
+                username = "${findProperty("cloudsmith.username")}"
+                password = "${findProperty("cloudsmith.publishing.apiKey")}"
+            }
+        }
     }
 }
 
