@@ -197,8 +197,8 @@ publishing {
             url = uri("https://maven.cloudsmith.io/wolfieboy09/airwaves/")
 
             credentials {
-                username = "${findProperty("cloudsmith.username")}"
-                password = "${findProperty("cloudsmith.publishing.apiKey")}"
+                username = "${findProperty("cloudsmith.username") ?: System.getenv("CLOUDSMITH_USERNAME")}"
+                password = "${findProperty("cloudsmith.publishing.apiKey") ?: System.getenv("CLOUDSMITH_API_KEY")}"
             }
         }
     }
