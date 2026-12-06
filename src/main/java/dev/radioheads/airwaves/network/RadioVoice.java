@@ -39,9 +39,9 @@ public final class RadioVoice {
         }
     }
 
-    private record Source(RadioStation station, @Nullable UUID microphone, float gain) {}
+    public record Source(RadioStation station, @Nullable UUID source, float gain) {}
 
-    public record Delivery(UUID listener, UUID receiver, Vec3 speaker, RadioLinkPayload.Kind kind,
+    public record Delivery(UUID source, UUID listener, UUID receiver, Vec3 speaker, RadioLinkPayload.Kind kind,
                            double marginDb, boolean squelched, Holder<Modulation> modulation, float gain) {
         public boolean passes(UUID talker) {
             return CAPTURE.passes(this.receiver, talker, this.marginDb, this.modulation.value().captureDb(), System.currentTimeMillis());
@@ -98,7 +98,7 @@ public final class RadioVoice {
             Vec3 speaker = receiver.position();
             for (ServerPlayer player : level.players()) {
                 if (player.position().closerThan(speaker, SPEAKER_RANGE)) {
-                    deliveries.add(new Delivery(player.getUUID(), receiver.id(), speaker, RadioLinkPayload.Kind.SINK,
+                    deliveries.add(new Delivery(station, player.getUUID(), receiver.id(), speaker, RadioLinkPayload.Kind.SINK,
                             route.marginDb(), squelched, receiver.modulation(), receiver.volume() * gain));
                 }
             }
@@ -130,7 +130,7 @@ public final class RadioVoice {
         for (ServerLevel level : event.getServer().getAllLevels()) {
             for (ServerPlayer talker : level.players()) {
                 sourceOf(talker, RadioNetwork.stations(level)).ifPresent(source -> {
-                    Feed feed = feed(level, source.station().id(), source.microphone(), source.gain());
+                    Feed feed = feed(level, source.station().id(), source.source(), source.gain());
                     next.put(talker.getUUID(), feed);
                     if (resend || !previous.containsKey(talker.getUUID())) {
                         sendLinks(level, talker.getUUID(), feed);

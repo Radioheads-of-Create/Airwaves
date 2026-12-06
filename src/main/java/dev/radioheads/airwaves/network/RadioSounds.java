@@ -43,7 +43,7 @@ public final class RadioSounds {
 
     private record Playing(BlockPos jukebox, JukeboxSong song, long ticks) {}
 
-    public record Track(UUID listener, UUID channel) {}
+    public record Track(UUID source, UUID listener, UUID channel) {}
 
     private static final class Relay {
         private final Playing playing;
@@ -261,7 +261,7 @@ public final class RadioSounds {
                 continue;
             }
 
-            Track track = new Track(delivery.listener(), RadioVoice.channel(id, delivery.receiver()));
+            Track track = new Track(delivery.source(), delivery.listener(), RadioVoice.channel(id, delivery.receiver()));
             // Signal quality times AF and the microphone knob
             float speakerLevel = quality(delivery) * delivery.gain();
             Float sent = relay.tracks.get(track);
