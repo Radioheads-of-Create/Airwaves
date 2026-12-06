@@ -6,7 +6,6 @@ import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.core.ServerLevelAirwave;
 import dev.radioheads.airwaves.api.link.LinkBudget;
 import dev.radioheads.airwaves.api.link.LinkEnd;
 import dev.radioheads.airwaves.api.link.RadioTerrain;

@@ -2,12 +2,8 @@ package dev.radioheads.airwaves.integration.ponder.scenes;
 
 import dev.radioheads.airwaves.integration.ponder.AirwaveSceneBuilder;
 import dev.radioheads.airwaves.integration.ponder.elements.RadioWaveOverlay;
-import net.createmod.ponder.api.element.ElementLink;
-import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
-import net.createmod.ponder.api.scene.Selection;
-import net.minecraft.core.Direction;
 
 public class RadioScenes {
     public static void radio(SceneBuilder builder, SceneBuildingUtil util) {
