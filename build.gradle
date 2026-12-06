@@ -196,7 +196,7 @@ publishing {
 
         maven {
             name = "Cloudsmith"
-            url = uri("https://maven.cloudsmith.io/wolfieboy09/airwaves/")
+            url = uri("https://maven.cloudsmith.io/wolfieboy09/airwave/")
 
             credentials {
                 username = "${findProperty("cloudsmith.username") ?: System.getenv("CLOUDSMITH_USERNAME")}"
