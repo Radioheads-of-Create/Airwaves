@@ -128,9 +128,9 @@ dependencies {
     compileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api")
     localRuntime("top.theillusivec4.curios:curios-neoforge:${curios_version}")
 
-    implementation("de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}")
+    compileOnly("de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}")
 
-    runtimeOnly("maven.modrinth:9eGKb6K1:neoforge-1.21.1-${voicechat_api_version}")
+    //runtimeOnly("maven.modrinth:9eGKb6K1:neoforge-1.21.1-${voicechat_api_version}")
 
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")

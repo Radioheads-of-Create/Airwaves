@@ -45,7 +45,7 @@ file="META-INF/accesstransformer.cfg"
 
 [[dependencies.${mod_id}]]
     modId="voicechat"
-    type="required"
+    type="optional"
     versionRange="[1.21.1-${svc_version},)"
     ordering="NONE"
     side="BOTH"

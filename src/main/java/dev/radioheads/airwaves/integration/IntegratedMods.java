@@ -9,7 +9,8 @@ public enum IntegratedMods {
     SABLE,
     COMPUTER_CRAFT("computercraft"),
     KUBE("kubejs"),
-    CREATE_ORE_EXCAVATION("createoreexcavation")
+    CREATE_ORE_EXCAVATION("createoreexcavation"),
+    SIMPLE_VOICE_CHAT("voicechat")
     ;
 
     public final String modId;
