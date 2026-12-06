@@ -56,6 +56,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = project.neo_version
+    validateAccessTransformers = !ci
+
+    interfaceInjectionData {
+        from(file('interfaces.json'))
+        publish(file('interfaces.json'))
+    }
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -122,9 +128,9 @@ dependencies {
     compileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api")
     localRuntime("top.theillusivec4.curios:curios-neoforge:${curios_version}")
 
-    implementation "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
+    implementation("de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}")
 
-    runtimeOnly "maven.modrinth:9eGKb6K1:neoforge-1.21.1-${voicechat_api_version}"
+    runtimeOnly("maven.modrinth:9eGKb6K1:neoforge-1.21.1-${voicechat_api_version}")
 
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
@@ -135,10 +141,6 @@ dependencies {
 
     //localRuntime("dev.metallurgists:rutile:${minecraft_version}-${rutile_version}")
     localRuntime("me.djtheredstoner:DevAuth-neoforge:1.2.1")
-
-    // Create Ore Excavation
-//    compileOnly("maven.modrinth:ResbpANg:${minecraft_version}-${coe_version}")
-//    localRuntime("maven.modrinth:ResbpANg:${minecraft_version}-${coe_version}")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

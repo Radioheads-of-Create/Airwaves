@@ -1,0 +1,5 @@
+{
+  "net/minecraft/server/level/ServerLevel": [
+    "dev/radioheads/airwaves/core/ServerLevelAirwave"
+  ]
+}
