@@ -35,7 +35,7 @@ import java.util.function.Predicate;
 // Game sounds and jukebox songs that microphones send over the air
 @EventBusSubscriber(modid = Airwaves.MOD_ID)
 public final class RadioSounds {
-    private static final int SONG_SCAN_TICKS = 5;
+    public static final int SONG_SCAN_TICKS = 5;
     // Smallest level change worth sending
     private static final float LEVEL_STEP = 0.01F;
 
@@ -43,7 +43,7 @@ public final class RadioSounds {
 
     private record Playing(BlockPos jukebox, JukeboxSong song, long ticks) {}
 
-    private record Track(UUID listener, UUID channel) {}
+    public record Track(UUID listener, UUID channel) {}
 
     private static final class Relay {
         private final Playing playing;
@@ -79,7 +79,7 @@ public final class RadioSounds {
 
     private static void relay(ServerLevel level, Holder<SoundEvent> sound, SoundSource source, Vec3 position, float volume, float pitch) {
         Set<UUID> stations = new HashSet<>();
-        for (AudioRecorder recorder : Microphones.hearing(level, position, BlockPos.containing(position))) {
+        for (AudioRecorder recorder : AudioRecorders.hearing(level, position, BlockPos.containing(position))) {
             Optional<RadioStation> station = recorder.station();
             if (station.isEmpty() || !stations.add(station.get().id())) {
                 continue;
@@ -217,7 +217,7 @@ public final class RadioSounds {
 
         Set<UUID> listening = new HashSet<>();
         for (ServerLevel level : server.getAllLevels()) {
-            for (AudioRecorder recorder : Microphones.in(level)) {
+            for (AudioRecorder recorder : AudioRecorders.in(level)) {
                 listening.add(recorder.id());
                 listen(level, recorder);
             }
@@ -288,13 +288,13 @@ public final class RadioSounds {
     // Jukebox in earshot of the capsule
     private static Optional<Playing> playing(ServerLevel level, AudioRecorder recorder) {
         Vec3 capsule = recorder.capsule();
-        int reach = Mth.ceil(Microphones.RANGE);
+        int reach = Mth.ceil(AudioRecorders.RANGE);
         BlockPos centre = BlockPos.containing(capsule);
         for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-reach, -reach, -reach), centre.offset(reach, reach, reach))) {
             if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox) {
                 JukeboxSongPlayer player = jukebox.getSongPlayer();
                 JukeboxSong song = player.getSong();
-                if (song != null && Microphones.hears(Microphones.shapes(level), capsule, recorder.getBlockPos(), Vec3.atCenterOf(pos), pos)) {
+                if (song != null && AudioRecorders.hears(AudioRecorders.shapes(level), capsule, recorder.getBlockPos(), Vec3.atCenterOf(pos), pos)) {
                     return Optional.of(new Playing(pos.immutable(), song, player.getTicksSinceSongStarted()));
                 }
             }

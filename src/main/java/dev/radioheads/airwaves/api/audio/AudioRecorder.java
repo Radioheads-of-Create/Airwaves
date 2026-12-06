@@ -1,7 +1,7 @@
 package dev.radioheads.airwaves.api.audio;
 
 import dev.radioheads.airwaves.api.radio.RadioStation;
-import dev.radioheads.airwaves.network.Microphones;
+import dev.radioheads.airwaves.network.AudioRecorders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -11,11 +11,11 @@ import java.util.UUID;
 
 public interface AudioRecorder {
     static void register(Level level, AudioRecorder recorder) {
-        Microphones.add(level, recorder);
+        AudioRecorders.add(level, recorder);
     }
 
     static void unregister(Level level, AudioRecorder recorder) {
-        Microphones.remove(level, recorder);
+        AudioRecorders.remove(level, recorder);
     }
 
     UUID id();

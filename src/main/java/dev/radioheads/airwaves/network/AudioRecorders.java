@@ -1,7 +1,9 @@
 package dev.radioheads.airwaves.network;
 
 import dev.radioheads.airwaves.Airwaves;
+import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.api.audio.AudioRecorder;
+import dev.radioheads.airwaves.api.util.AirwaveUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.BlockGetter;
@@ -11,31 +13,39 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import org.jetbrains.annotations.UnmodifiableView;
 
 import java.util.*;
 import java.util.function.Function;
 
 @EventBusSubscriber(modid = Airwaves.MOD_ID)
-public final class Microphones {
+@NothingNullByDefault
+public final class AudioRecorders {
     public static final double RANGE = 2.0;
 
     private static final Map<ResourceKey<Level>, Set<AudioRecorder>> LOADED = new HashMap<>();
 
-    private Microphones() {}
+    private AudioRecorders() {}
 
     public static void add(Level level, AudioRecorder recorder) {
-        LOADED.computeIfAbsent(level.dimension(), key -> new LinkedHashSet<>()).add(recorder);
+        add(level.dimension(), recorder);
+    }
+
+    public static void add(ResourceKey<Level> level, AudioRecorder recorder) {
+        LOADED.computeIfAbsent(level, key -> new LinkedHashSet<>()).add(recorder);
     }
 
     public static void remove(Level level, AudioRecorder recorder) {
         Set<AudioRecorder> recorders = LOADED.get(level.dimension());
-        if (recorders != null) {
-            recorders.remove(recorder);
-        }
+        AirwaveUtil.callNonNull(recorder, recorders::remove);
     }
 
-    public static Set<AudioRecorder> in(Level level) {
-        return LOADED.getOrDefault(level.dimension(), Set.of());
+    public static @UnmodifiableView Set<AudioRecorder> in(Level level) {
+        return in(level.dimension());
+    }
+
+    public static @UnmodifiableView Set<AudioRecorder> in(ResourceKey<Level> level) {
+        return Collections.unmodifiableSet(LOADED.getOrDefault(level, Set.of()));
     }
 
     // Switched on, cabled recorders that hear a sound nearest first

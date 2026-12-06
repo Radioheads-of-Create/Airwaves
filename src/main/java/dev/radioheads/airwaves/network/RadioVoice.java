@@ -84,7 +84,7 @@ public final class RadioVoice {
             return Optional.of(new Source(nearest, null, 1.0F));
         }
 
-        return Microphones.hearing(talker.level(), mouth, BlockPos.containing(mouth)).stream().findFirst()
+        return AudioRecorders.hearing(talker.level(), mouth, BlockPos.containing(mouth)).stream().findFirst()
                 .flatMap(microphone -> microphone.station().map(station -> new Source(station, microphone.id(), microphone.gain())));
     }
 
