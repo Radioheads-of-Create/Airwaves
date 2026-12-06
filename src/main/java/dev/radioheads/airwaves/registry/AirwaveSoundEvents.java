@@ -3,7 +3,7 @@ package dev.radioheads.airwaves.registry;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.api.audio.RadioAudio;
+import dev.radioheads.airwaves.api.audio.RadioAudioGamePlayer;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -290,7 +290,7 @@ public final class AirwaveSoundEvents {
         }
 
         public void playOnRadio(Level level, BlockPos pos, Tuning frequency, float volume, float pitch) {
-            RadioAudio.playAt(level, pos, getMainEventHolder(), category, frequency, volume, pitch);
+            RadioAudioGamePlayer.playAt(level, pos, getMainEventHolder(), category, frequency, volume, pitch);
         }
 
         public void playOnRadioBetween(Level level, BlockPos pos, Tuning band, long fromHertz, long toHertz) {
@@ -298,7 +298,7 @@ public final class AirwaveSoundEvents {
         }
 
         public void playOnRadioBetween(Level level, BlockPos pos, Tuning band, long fromHertz, long toHertz, float volume, float pitch) {
-            RadioAudio.playBetween(level, pos, getMainEventHolder(), category, band, fromHertz, toHertz, volume, pitch);
+            RadioAudioGamePlayer.playBetween(level, pos, getMainEventHolder(), category, band, fromHertz, toHertz, volume, pitch);
         }
 
     }

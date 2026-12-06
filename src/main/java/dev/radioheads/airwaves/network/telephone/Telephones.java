@@ -5,7 +5,7 @@ import dev.radioheads.airwaves.api.cable.CableGraph;
 import dev.radioheads.airwaves.content.entity.block.TelephoneBlockEntity;
 import dev.radioheads.airwaves.content.telephone.EarpieceBinding;
 import dev.radioheads.airwaves.content.telephone.PhoneNumbers;
-import dev.radioheads.airwaves.network.RadioVoice;
+import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.registry.AirwaveDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -277,11 +277,11 @@ public final class Telephones {
             return;
         }
         long delay = Math.round(delayMs.getAsDouble());
-        legs.add(new Leg(level, talkerSide, listener, RadioVoice.channel(from, to), delay));
+        legs.add(new Leg(level, talkerSide, listener, RadioAudio.channel(from, to), delay));
         for (ServerPlayer talker : level.players()) {
             if (talker != listener && talker.getEyePosition().closerThan(talkerSide.getEyePosition(), PICKUP_RANGE)) {
                 feeds.computeIfAbsent(talker.getUUID(), id -> new ArrayList<>())
-                        .add(new Delivery(listener.getUUID(), RadioVoice.channel(talker.getUUID(), to), delay));
+                        .add(new Delivery(listener.getUUID(), RadioAudio.channel(talker.getUUID(), to), delay));
             }
         }
     }

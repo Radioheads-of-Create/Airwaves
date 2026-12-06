@@ -12,8 +12,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 
 @NothingNullByDefault
-public final class RadioAudio {
-    private RadioAudio() {}
+public final class RadioAudioGamePlayer {
+    private RadioAudioGamePlayer() {}
 
     public static void playAt(Level level, BlockPos pos, SoundEvent sound, Tuning frequency) {
         playAt(level, pos, sound, frequency, 1.0F, 1.0F);

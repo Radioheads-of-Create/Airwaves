@@ -12,7 +12,7 @@ import de.maxhenkel.voicechat.api.packets.StaticSoundPacket;
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.client.radio.RadioAudioFilter;
 import dev.radioheads.airwaves.network.RadioLinkStore;
-import dev.radioheads.airwaves.network.RadioVoice;
+import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.network.payload.RadioLinkPayload;
 import dev.radioheads.airwaves.network.telephone.Telephones;
 import net.minecraft.world.phys.Vec3;
@@ -57,15 +57,15 @@ public class AirwavesVoicechatPlugin implements VoicechatPlugin {
             call(event.getVoicechat(), event.getPacket(), delivery);
         }
 
-        RadioVoice.Feed feed = RadioVoice.feedOf(talker);
+        RadioAudio.Feed feed = RadioAudio.feedOf(talker);
         if (feed == null) {
             return;
         }
 
         feed.spoke();
-        for (RadioVoice.Delivery delivery : feed.deliveries()) {
+        for (RadioAudio.Delivery delivery : feed.deliveries()) {
             if (delivery.passes(talker) && !delivery.squelched() && !delivery.listener().equals(talker)) {
-                deliver(event.getVoicechat(), event.getPacket(), RadioVoice.channel(talker, delivery.receiver()), delivery);
+                deliver(event.getVoicechat(), event.getPacket(), RadioAudio.channel(talker, delivery.receiver()), delivery);
             }
         }
     }
@@ -84,7 +84,7 @@ public class AirwavesVoicechatPlugin implements VoicechatPlugin {
         }
     }
 
-    private void deliver(VoicechatServerApi api, MicrophonePacket packet, UUID channel, RadioVoice.Delivery delivery) {
+    private void deliver(VoicechatServerApi api, MicrophonePacket packet, UUID channel, RadioAudio.Delivery delivery) {
         VoicechatConnection connection = api.getConnectionOf(delivery.listener());
         if (connection == null) {
             return;
@@ -94,7 +94,7 @@ public class AirwavesVoicechatPlugin implements VoicechatPlugin {
         api.sendLocationalSoundPacketTo(connection, packet.locationalSoundPacketBuilder()
                 .channelId(channel)
                 .position(api.createPosition(speaker.x, speaker.y, speaker.z))
-                .distance(RadioVoice.SPEAKER_RANGE)
+                .distance(RadioAudio.SPEAKER_RANGE)
                 .build());
     }
 

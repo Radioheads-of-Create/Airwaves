@@ -85,9 +85,9 @@ public final class RadioSounds {
                 continue;
             }
 
-            RadioVoice.Feed feed = RadioVoice.feed(level, station.get().id(), recorder.id(), recorder.gain());
+            RadioAudio.Feed feed = RadioAudio.feed(level, station.get().id(), recorder.id(), recorder.gain());
             feed.spoke();
-            for (RadioVoice.Delivery delivery : feed.deliveries()) {
+            for (RadioAudio.Delivery delivery : feed.deliveries()) {
                 float quality = quality(delivery);
                 if (quality > 0.0F && level.getPlayerByUUID(delivery.listener()) instanceof ServerPlayer listener) {
                     new RadioSoundPayload(sound, source, delivery.speaker(), volume * quality * delivery.gain(), pitch, false).sendTo(listener);
@@ -130,7 +130,7 @@ public final class RadioSounds {
                 }
                 Vec3 speaker = receiver.position();
                 for (ServerPlayer listener : level.players()) {
-                    if (listener.position().closerThan(speaker, RadioVoice.SPEAKER_RANGE)) {
+                    if (listener.position().closerThan(speaker, RadioAudio.SPEAKER_RANGE)) {
                         new RadioSoundPayload(sound, category, speaker, loudness, pitch, false).sendTo(listener);
                     }
                 }
@@ -204,7 +204,7 @@ public final class RadioSounds {
         }
     }
 
-    private static float quality(RadioVoice.Delivery delivery) {
+    private static float quality(RadioAudio.Delivery delivery) {
         return delivery.squelched() ? 0.0F : Mth.clamp(delivery.modulation().value().quality(delivery.marginDb()), 0.0F, 1.0F);
     }
 
@@ -253,15 +253,15 @@ public final class RadioSounds {
         }
         relay.ticks = playing.get().ticks();
 
-        RadioVoice.Feed feed = RadioVoice.feed(level, station.get().id(), id, recorder.gain());
+        RadioAudio.Feed feed = RadioAudio.feed(level, station.get().id(), id, recorder.gain());
         feed.spoke();
         Set<Track> reached = new HashSet<>();
-        for (RadioVoice.Delivery delivery : feed.deliveries()) {
+        for (RadioAudio.Delivery delivery : feed.deliveries()) {
             if (delivery.squelched() || !(level.getPlayerByUUID(delivery.listener()) instanceof ServerPlayer listener)) {
                 continue;
             }
 
-            Track track = new Track(delivery.source(), delivery.listener(), RadioVoice.channel(id, delivery.receiver()));
+            Track track = new Track(delivery.source(), delivery.listener(), RadioAudio.channel(id, delivery.receiver()));
             // Signal quality times AF and the microphone knob
             float speakerLevel = quality(delivery) * delivery.gain();
             Float sent = relay.tracks.get(track);

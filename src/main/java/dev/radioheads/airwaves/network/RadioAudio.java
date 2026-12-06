@@ -20,7 +20,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 @EventBusSubscriber(modid = Airwaves.MOD_ID)
-public final class RadioVoice {
+public final class RadioAudio {
     public static final float SPEAKER_RANGE = 24.0F;
     private static final double MIC_RANGE = 2.5;
     private static final long SPEAKING_HOLD_MS = 400L;
@@ -32,9 +32,9 @@ public final class RadioVoice {
 
     public record Feed(UUID station, @Nullable UUID microphone, List<Delivery> deliveries) {
         public void spoke() {
-            RadioVoice.spoke(this.station);
+            RadioAudio.spoke(this.station);
             if (this.microphone != null) {
-                RadioVoice.spoke(this.microphone);
+                RadioAudio.spoke(this.microphone);
             }
         }
     }
@@ -48,7 +48,7 @@ public final class RadioVoice {
         }
     }
 
-    private RadioVoice() {}
+    private RadioAudio() {}
 
     @Nullable
     public static Feed feedOf(UUID talker) {

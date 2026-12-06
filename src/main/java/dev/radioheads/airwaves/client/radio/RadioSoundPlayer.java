@@ -1,6 +1,6 @@
 package dev.radioheads.airwaves.client.radio;
 
-import dev.radioheads.airwaves.network.RadioVoice;
+import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.network.payload.RadioSongPayload;
 import dev.radioheads.airwaves.network.payload.RadioSoundPayload;
 import net.minecraft.SharedConstants;
@@ -72,7 +72,7 @@ public final class RadioSoundPlayer {
 
     // Speaker falloff to silence at the speaker range
     static float loudness(float level, double distance) {
-        return (float) Math.clamp(level * (1.0 - distance / RadioVoice.SPEAKER_RANGE), 0.0, 1.0);
+        return (float) Math.clamp(level * (1.0 - distance / RadioAudio.SPEAKER_RANGE), 0.0, 1.0);
     }
 
     // Jukebox song joined at the jukebox's place in it
