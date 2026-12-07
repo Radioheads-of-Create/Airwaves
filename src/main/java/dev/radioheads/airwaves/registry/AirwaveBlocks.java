@@ -69,11 +69,11 @@ public final class AirwaveBlocks {
                                         prov.modLoc(name1 + "_side" + name2),
                                         prov.modLoc(name1 + "_side" + name2),
                                         prov.modLoc(name1 + "_side" + name2)
-                                );
+                                ).texture("particle", name1 + "_side" + name2);
 
                                 return ConfiguredModel.builder()
                                         .modelFile(model)
-                                        .rotationX(FACING == Direction.DOWN ? 180 : 0)
+                                        .rotationX(FACING == Direction.DOWN ? 0 : FACING == Direction.UP ? 180 : 270)
                                         .rotationY(FACING.getAxis().isVertical() ? 0 : (((int) FACING.toYRot()) + 180) % 360)
                                         .build();
                             }))

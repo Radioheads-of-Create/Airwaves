@@ -1,6 +1,7 @@
 package dev.radioheads.airwaves.registry;
 
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import com.simibubi.create.stackoverride.CStackOverride;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -37,6 +38,12 @@ public final class AirwaveItems {
     public static final ItemEntry<Item>
             ROCK_SALT = Airwaves.registrate().item("rock_salt", Item::new)
                 .tag(Tags.Items.RAW_MATERIALS)
+                .register();
+
+    //left in for demonstration purposes
+
+    public static final ItemEntry<Item>
+        TEST = CStackOverride.cRegistrate().item("test", Item::new)
                 .register();
 
     public static final ItemEntry<FieldManualItem>

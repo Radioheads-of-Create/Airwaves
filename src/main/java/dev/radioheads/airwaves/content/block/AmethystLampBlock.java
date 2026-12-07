@@ -1,6 +1,7 @@
 package dev.radioheads.airwaves.content.block;
 
 import com.mojang.serialization.MapCodec;
+import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
-public class AmethystLampBlock extends HorizontalDirectionalBlock {
+public class AmethystLampBlock extends WrenchableDirectionalBlock {
     public static final MapCodec<AmethystLampBlock> CODEC = simpleCodec(AmethystLampBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -36,16 +37,6 @@ public class AmethystLampBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rot) {
-        return (BlockState)state.setValue(FACING, rot.rotate((Direction)state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation((Direction)state.getValue(FACING)));
-    }
-
-    @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         if (oldState.getBlock() != state.getBlock() && level instanceof ServerLevel serverlevel) {
             this.checkAndFlip(state, serverlevel, pos);
@@ -55,7 +46,7 @@ public class AmethystLampBlock extends HorizontalDirectionalBlock {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         if (level instanceof ServerLevel serverlevel) {
-            this.checkAndFlip(state, serverlevel, pos);
+            this.checkAndFlip(state, serverlevel, pos, neighborPos);
         }
     }
 
@@ -66,11 +57,38 @@ public class AmethystLampBlock extends HorizontalDirectionalBlock {
             if (!state.getValue(POWERED)) {
                 blockstate = state.cycle(LIT);
                 level.playSound(
-                    null, pos, blockstate.getValue(LIT) ? SoundEvents.COPPER_BULB_TURN_ON : SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS
+                        null, pos, blockstate.getValue(LIT) ? SoundEvents.COPPER_BULB_TURN_ON : SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS
                 );
             }
 
-            level.setBlock(pos, blockstate.setValue(POWERED, Boolean.valueOf(flag)), 3);
+            level.setBlock(pos, blockstate.setValue(POWERED, false), 3);
+        }
+    }
+
+    public void checkAndFlip(BlockState state, ServerLevel level, BlockPos pos, BlockPos neighborPos) {
+
+        Direction direction = null;
+        for (Direction dir : Direction.values()) {
+            if (pos.relative(dir).equals(neighborPos)) {
+                direction = dir;
+                break;
+            }
+        }
+
+        if (state.getValue(FACING) == direction) {
+            boolean flag = level.hasNeighborSignal(pos);
+
+
+            if (flag != state.getValue(POWERED)) {
+                BlockState blockstate = state;
+                if (!state.getValue(POWERED)) {
+                    blockstate = state.cycle(LIT);
+                    level.playSound(
+                            null, pos, blockstate.getValue(LIT) ? SoundEvents.COPPER_BULB_TURN_ON : SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS
+                    );
+                }
+                level.setBlock(pos, blockstate.setValue(POWERED, flag), 3);
+            }
         }
     }
 
@@ -81,7 +99,7 @@ public class AmethystLampBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return (BlockState)this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return (BlockState)this.defaultBlockState().setValue(FACING, context.getPlayer() != null ? (context.getPlayer().isCrouching() ? context.getNearestLookingDirection() : context.getNearestLookingDirection().getOpposite()) : context.getNearestLookingDirection().getOpposite());
     }
 
     @Override
