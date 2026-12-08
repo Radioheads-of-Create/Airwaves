@@ -32,6 +32,8 @@ public class RadioScenes {
 
     public static void telephone(SceneBuilder builder, SceneBuildingUtil util) {
         AirwaveSceneBuilder scene = new AirwaveSceneBuilder(builder);
+        AirwaveSceneBuilder.AirwaveWorldInstructions instructions = scene.instructions();
+
         scene.title("telephone", "Telephone");
         scene.configureBasePlate(0,0,5);
         scene.showBasePlate();
@@ -99,7 +101,6 @@ public class RadioScenes {
                 .withItem(new ItemStack(AirwaveItems.TELEPHONE_EARPIECE.get()));
         scene.idle(60);
 
-
         scene.overlay().showText(50)
                 .attachKeyFrame()
                 .pointAt(telephoneOuterPos2)
@@ -119,6 +120,7 @@ public class RadioScenes {
                 .rightClick()
                 .withItem(new ItemStack(AirwaveItems.COPPER_CABLE_SPOOL.get()));
 
+        instructions.connectCables(telephoneOuterPos1, insulatorPos);
         scene.idle(30);
 
         scene.overlay().showControls(insulatorPos, Pointing.DOWN, 20)
@@ -131,6 +133,7 @@ public class RadioScenes {
                 .rightClick()
                 .withItem(new ItemStack(AirwaveItems.COPPER_CABLE_SPOOL.get()));
 
+        instructions.connectCables(telephoneOuterPos2, insulatorPos);
         scene.idle(30);
 
         scene.overlay().showText(50)
@@ -167,10 +170,5 @@ public class RadioScenes {
                 .colored(PonderPalette.BLUE)
                 .placeNearTarget()
                 .text("Hello?");
-
-
-
-
-
     }
 }
