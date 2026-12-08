@@ -2,6 +2,7 @@ package dev.radioheads.airwaves.content.block;
 
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
+import dev.radioheads.airwaves.Airwaves;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -52,16 +53,25 @@ public class AmethystLampBlock extends WrenchableDirectionalBlock {
 
     public void checkAndFlip(BlockState state, ServerLevel level, BlockPos pos) {
         boolean flag = level.hasNeighborSignal(pos);
-        if (flag != state.getValue(POWERED)) {
-            BlockState blockstate = state;
-            if (!state.getValue(POWERED)) {
-                blockstate = state.cycle(LIT);
-                level.playSound(
-                        null, pos, blockstate.getValue(LIT) ? SoundEvents.COPPER_BULB_TURN_ON : SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS
-                );
-            }
+        if (flag) {
+            Direction direction = null;
+            for (Direction dir : Direction.values()) {
+                if (level.hasSignal(pos.relative(dir, 1), dir.getOpposite())) {
+                    if (state.getValue(FACING) == dir) {
+                        if (flag != state.getValue(POWERED)) {
+                            BlockState blockstate = state;
+                            if (!state.getValue(POWERED)) {
+                                blockstate = state.cycle(LIT);
+                                level.playSound(
+                                        null, pos, blockstate.getValue(LIT) ? SoundEvents.COPPER_BULB_TURN_ON : SoundEvents.COPPER_BULB_TURN_OFF, SoundSource.BLOCKS
+                                );
+                            }
 
-            level.setBlock(pos, blockstate.setValue(POWERED, false), 3);
+                            level.setBlock(pos, blockstate.setValue(POWERED, true), 3);
+                        }
+                    }
+                }
+            }
         }
     }
 
