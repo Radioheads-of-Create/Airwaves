@@ -73,6 +73,7 @@ public final class AirwaveItems {
     public static final ItemEntry<BoardItem>
             CRYSTAL_OSCILLATOR = registerBoardItem("crystal_oscillator"),
             RESISTOR = registerBoardItem("resistor"),
+            SMD_RESISTOR = registerBoardItem("smd_resistor"),
             MEMORY_CHIP = registerBoardItem("memory_chip"),
             SPEAKER_CONE = registerBoardItem("speaker_cone"),
             TRANSISTOR = registerBoardItem("transistor"),

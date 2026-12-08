@@ -13,6 +13,7 @@ public class AirwavePonderScenes {
         PonderSceneRegistrationHelper<ItemProviderEntry<?,?>> HELPER = helper.withKeyFunction((RegistryEntry::getId));
 
         HELPER.forComponents(AirwaveBlocks.RADIO).addStoryBoard("radio", RadioScenes::radio, AirwavePonderTags.RADIO);
+        HELPER.forComponents(AirwaveBlocks.TELEPHONE).addStoryBoard("telephone", RadioScenes::telephone, AirwavePonderTags.RADIO);
         HELPER.forComponents(AirwaveBlocks.HF_TRANSCEIVER).addStoryBoard("hf_transceiver", HfTransceiverScenes::hfTransceiver, AirwavePonderTags.HF_TRANSCEIVER);
     }
 }
