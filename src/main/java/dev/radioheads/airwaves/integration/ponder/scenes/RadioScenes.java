@@ -53,32 +53,23 @@ public class RadioScenes {
 
         ElementLink<WorldSectionElement> middleElement = scene.world().showIndependentSection(telephoneMiddle, Direction.DOWN);
 
+        scene.idle(40);
+
         scene.overlay().showText(50)
                 .pointAt(telephoneMiddlePos)
                 .colored(PonderPalette.BLUE)
+                .placeNearTarget()
                 .text("This is a telephone");
 
-        scene.idle(50);
+        scene.idle(60);
 
         scene.overlay().showText(50)
                 .attachKeyFrame()
                 .pointAt(telephoneMiddlePos)
                 .colored(PonderPalette.BLUE)
-                .text("To use it, you need to do two things...");
+                .placeNearTarget()
+                .text("To use it, you need to do two things first...");
 
-        scene.idle(50);
-
-        scene.overlay().showText(50)
-                .attachKeyFrame()
-                .pointAt(telephoneMiddlePos)
-                .colored(PonderPalette.BLUE)
-                .text("1. Right-click with an earpiece to attach it to the telephone");
-
-        scene.idle(30);
-
-        scene.overlay().showControls(telephoneMiddlePos, Pointing.DOWN, 20)
-                .rightClick()
-                .withItem(new ItemStack(AirwaveItems.TELEPHONE_EARPIECE.get()));
         scene.idle(60);
 
         scene.world().hideIndependentSection(middleElement, Direction.UP);
@@ -87,10 +78,33 @@ public class RadioScenes {
 
         ElementLink<WorldSectionElement> insulatorElement = scene.world().showIndependentSection(insulator, Direction.DOWN);
 
+        scene.idle(40);
+
         scene.overlay().showText(50)
                 .attachKeyFrame()
                 .pointAt(telephoneOuterPos2)
                 .colored(PonderPalette.BLUE)
+                .placeNearTarget()
+                .text("1. Right-click with an earpiece to attach it to the telephone");
+
+        scene.idle(40);
+
+        scene.overlay().showControls(telephoneOuterPos2, Pointing.DOWN, 20)
+                .rightClick()
+                .withItem(new ItemStack(AirwaveItems.TELEPHONE_EARPIECE.get()));
+        scene.idle(30);
+
+        scene.overlay().showControls(telephoneOuterPos1, Pointing.DOWN, 20)
+                .rightClick()
+                .withItem(new ItemStack(AirwaveItems.TELEPHONE_EARPIECE.get()));
+        scene.idle(60);
+
+
+        scene.overlay().showText(50)
+                .attachKeyFrame()
+                .pointAt(telephoneOuterPos2)
+                .colored(PonderPalette.BLUE)
+                .placeNearTarget()
                 .text("2. Connect the telephone to a telephone network");
 
         scene.idle(70);
@@ -120,21 +134,40 @@ public class RadioScenes {
         scene.idle(30);
 
         scene.overlay().showText(50)
+                .attachKeyFrame()
                 .pointAt(telephoneOuterPos1)
                 .colored(PonderPalette.BLUE)
+                .placeNearTarget()
                 .text("Now each telephone has a number you can call!");
 
-        scene.idle(50);
+        scene.idle(60);
 
         scene.overlay().showText(70)
+                .attachKeyFrame()
                 .pointAt(telephoneOuterPos2)
                 .colored(PonderPalette.BLUE)
+                .placeNearTarget()
                 .text("You can view the number by hovering over the earpiece with your mouse in your inventory");
 
         scene.idle(70);
 
+        scene.overlay().showText(30)
+                .colored(PonderPalette.RED)
+                .text("*RING, RING*");
+
+        scene.idle(15);
+
         scene.overlay().showControls(telephoneOuterPos2, Pointing.DOWN, 20)
                 .rightClick();
+
+        scene.idle(5);
+
+        scene.overlay().showText(40)
+                .pointAt(telephoneOuterPos2)
+                .colored(PonderPalette.BLUE)
+                .placeNearTarget()
+                .text("Hello?");
+
 
 
 
