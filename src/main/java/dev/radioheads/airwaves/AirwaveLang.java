@@ -89,15 +89,11 @@ public final class AirwaveLang extends Lang {
     // Everything below is for generation of lang
     private static List<Pair<String, String>> lang;
 
-    private static List<Pair<String, String>> createLang;
-
     @ApiStatus.Internal
     public static void init() {
         lang = new ArrayList<>();
-        createLang = new ArrayList<>();
         collect();
         lang.forEach(pair -> Airwaves.registrate().addRawLang(pair.left(), pair.right()));
-        createLang.forEach(pair -> CStackOverride.cRegistrate().addRawLang(pair.left(), pair.right()));
         lang = null;
     }
 
@@ -234,27 +230,27 @@ public final class AirwaveLang extends Lang {
 
         //TODO: make ts work
 
-        addCreate("create.tooltip.analogStrength", "Analog Strength: %1$s/15");
-        addCreate("create.tooltip.capacityProvided", "Kinetic Stress Capacity:");
-        addCreate("create.tooltip.capacityProvided.high", "Large");
-        addCreate("create.tooltip.capacityProvided.low", "Small");
-        addCreate("create.tooltip.capacityProvided.medium", "Medium");
-        addCreate("create.tooltip.generationSpeed", "Generates at %1$s %2$s");
-        addCreate("create.tooltip.holdForControls", "Hold [%1$s] for Controls");
-        addCreate("create.tooltip.holdForDescription", "Hold [%1$s] for Summary");
-        addCreate("create.tooltip.keyCtrl", "Ctrl");
-        addCreate("create.tooltip.keyShift", "Shift");
-        addCreate("create.tooltip.speedRequirement", "Speed Requirement:");
-        addCreate("create.tooltip.speedRequirement.fast", "Fast");
-        addCreate("create.tooltip.speedRequirement.medium", "Moderate");
-        addCreate("create.tooltip.speedRequirement.none", "None");
-        addCreate("create.tooltip.speedRequirement.slow", "Slow");
-        addCreate("create.tooltip.stressImpact", "Kinetic Stress Impact:");
-        addCreate("create.tooltip.stressImpact.high", "High");
-        addCreate("create.tooltip.stressImpact.low", "Low");
-        addCreate("create.tooltip.stressImpact.medium", "Moderate");
-        addCreate("create.tooltip.stressImpact.overstressed", "Overstressed");
-        addCreate("create.tooltip.up_to", "Up to %1$s");
+        addBasic("create.tooltip.analogStrength", "Analog Strength: %1$s/15");
+        addBasic("create.tooltip.capacityProvided", "Kinetic Stress Capacity:");
+        addBasic("create.tooltip.capacityProvided.high", "Large");
+        addBasic("create.tooltip.capacityProvided.low", "Small");
+        addBasic("create.tooltip.capacityProvided.medium", "Medium");
+        addBasic("create.tooltip.generationSpeed", "Generates at %1$s %2$s");
+        addBasic("create.tooltip.holdForControls", "Hold [%1$s] for Controls");
+        addBasic("create.tooltip.holdForDescription", "Hold [%1$s] for Summary");
+        addBasic("create.tooltip.keyCtrl", "Ctrl");
+        addBasic("create.tooltip.keyShift", "Shift");
+        addBasic("create.tooltip.speedRequirement", "Speed Requirement:");
+        addBasic("create.tooltip.speedRequirement.fast", "Fast");
+        addBasic("create.tooltip.speedRequirement.medium", "Moderate");
+        addBasic("create.tooltip.speedRequirement.none", "None");
+        addBasic("create.tooltip.speedRequirement.slow", "Slow");
+        addBasic("create.tooltip.stressImpact", "Kinetic Stress Impact:");
+        addBasic("create.tooltip.stressImpact.high", "High");
+        addBasic("create.tooltip.stressImpact.low", "Low");
+        addBasic("create.tooltip.stressImpact.medium", "Moderate");
+        addBasic("create.tooltip.stressImpact.overstressed", "Overstressed");
+        addBasic("create.tooltip.up_to", "Up to %1$s");
 
 
         addAdvancement("root", "Airwaves", "It's Airwave time!");
@@ -283,10 +279,6 @@ public final class AirwaveLang extends Lang {
 
     private static void addBasic(String key, String value) {
         lang.add(Pair.of(key, value));
-    }
-
-    private static void addCreate(String key, String value) {
-        createLang.add(Pair.of(key, value));
     }
 
     private static void addBasic(Pair<String, String> pair) {

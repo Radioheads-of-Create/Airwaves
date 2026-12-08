@@ -40,12 +40,6 @@ public final class AirwaveItems {
                 .tag(Tags.Items.RAW_MATERIALS)
                 .register();
 
-    //left in for demonstration purposes
-
-    public static final ItemEntry<Item>
-        TEST = CStackOverride.cRegistrate().item("test", Item::new)
-                .register();
-
     public static final ItemEntry<FieldManualItem>
             FIELD_MANUAL = Airwaves.registrate().item("field_manual", FieldManualItem::new)
                 .properties(p -> p.stacksTo(1))
