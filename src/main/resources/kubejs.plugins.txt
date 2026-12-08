@@ -1,0 +1,1 @@
+dev.radioheads.airwaves.integration.kubejs.AirwaveKubePlugin airwaves

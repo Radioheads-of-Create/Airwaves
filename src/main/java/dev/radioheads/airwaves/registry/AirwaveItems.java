@@ -1,6 +1,7 @@
 package dev.radioheads.airwaves.registry;
 
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import com.simibubi.create.stackoverride.CStackOverride;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -8,7 +9,10 @@ import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.cable.CableType;
 import dev.radioheads.airwaves.api.content.item.*;
 import dev.radioheads.airwaves.api.data.CapacitorData;
-import dev.radioheads.airwaves.content.item.*;
+import dev.radioheads.airwaves.content.item.CableCutterItem;
+import dev.radioheads.airwaves.content.item.EmptySpoolItem;
+import dev.radioheads.airwaves.content.item.FieldManualItem;
+import dev.radioheads.airwaves.content.item.TelephoneEarpieceItem;
 import dev.radioheads.airwaves.data.AirwaveMaterials;
 import dev.radioheads.airwaves.data.AirwaveTags;
 import net.minecraft.core.component.DataComponents;

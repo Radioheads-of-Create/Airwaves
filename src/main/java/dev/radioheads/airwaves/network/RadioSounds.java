@@ -35,7 +35,7 @@ import java.util.function.Predicate;
 // Game sounds and jukebox songs that microphones send over the air
 @EventBusSubscriber(modid = Airwaves.MOD_ID)
 public final class RadioSounds {
-    private static final int SONG_SCAN_TICKS = 5;
+    public static final int SONG_SCAN_TICKS = 5;
     // Smallest level change worth sending
     private static final float LEVEL_STEP = 0.01F;
 
@@ -43,7 +43,7 @@ public final class RadioSounds {
 
     private record Playing(BlockPos jukebox, JukeboxSong song, long ticks) {}
 
-    private record Track(UUID listener, UUID channel) {}
+    public record Track(UUID source, UUID listener, UUID channel) {}
 
     private static final class Relay {
         private final Playing playing;
@@ -79,15 +79,15 @@ public final class RadioSounds {
 
     private static void relay(ServerLevel level, Holder<SoundEvent> sound, SoundSource source, Vec3 position, float volume, float pitch) {
         Set<UUID> stations = new HashSet<>();
-        for (AudioRecorder recorder : Microphones.hearing(level, position, BlockPos.containing(position))) {
+        for (AudioRecorder recorder : AudioRecorders.hearing(level, position, BlockPos.containing(position))) {
             Optional<RadioStation> station = recorder.station();
             if (station.isEmpty() || !stations.add(station.get().id())) {
                 continue;
             }
 
-            RadioVoice.Feed feed = RadioVoice.feed(level, station.get().id(), recorder.id(), recorder.gain());
+            RadioAudio.Feed feed = RadioAudio.feed(level, station.get().id(), recorder.id(), recorder.gain());
             feed.spoke();
-            for (RadioVoice.Delivery delivery : feed.deliveries()) {
+            for (RadioAudio.Delivery delivery : feed.deliveries()) {
                 float quality = quality(delivery);
                 if (quality > 0.0F && level.getPlayerByUUID(delivery.listener()) instanceof ServerPlayer listener) {
                     new RadioSoundPayload(sound, source, delivery.speaker(), volume * quality * delivery.gain(), pitch, false).sendTo(listener);
@@ -130,7 +130,7 @@ public final class RadioSounds {
                 }
                 Vec3 speaker = receiver.position();
                 for (ServerPlayer listener : level.players()) {
-                    if (listener.position().closerThan(speaker, RadioVoice.SPEAKER_RANGE)) {
+                    if (listener.position().closerThan(speaker, RadioAudio.SPEAKER_RANGE)) {
                         new RadioSoundPayload(sound, category, speaker, loudness, pitch, false).sendTo(listener);
                     }
                 }
@@ -204,7 +204,7 @@ public final class RadioSounds {
         }
     }
 
-    private static float quality(RadioVoice.Delivery delivery) {
+    private static float quality(RadioAudio.Delivery delivery) {
         return delivery.squelched() ? 0.0F : Mth.clamp(delivery.modulation().value().quality(delivery.marginDb()), 0.0F, 1.0F);
     }
 
@@ -217,7 +217,7 @@ public final class RadioSounds {
 
         Set<UUID> listening = new HashSet<>();
         for (ServerLevel level : server.getAllLevels()) {
-            for (AudioRecorder recorder : Microphones.in(level)) {
+            for (AudioRecorder recorder : AudioRecorders.in(level)) {
                 listening.add(recorder.id());
                 listen(level, recorder);
             }
@@ -253,15 +253,15 @@ public final class RadioSounds {
         }
         relay.ticks = playing.get().ticks();
 
-        RadioVoice.Feed feed = RadioVoice.feed(level, station.get().id(), id, recorder.gain());
+        RadioAudio.Feed feed = RadioAudio.feed(level, station.get().id(), id, recorder.gain());
         feed.spoke();
         Set<Track> reached = new HashSet<>();
-        for (RadioVoice.Delivery delivery : feed.deliveries()) {
+        for (RadioAudio.Delivery delivery : feed.deliveries()) {
             if (delivery.squelched() || !(level.getPlayerByUUID(delivery.listener()) instanceof ServerPlayer listener)) {
                 continue;
             }
 
-            Track track = new Track(delivery.listener(), RadioVoice.channel(id, delivery.receiver()));
+            Track track = new Track(delivery.source(), delivery.listener(), RadioAudio.channel(id, delivery.receiver()));
             // Signal quality times AF and the microphone knob
             float speakerLevel = quality(delivery) * delivery.gain();
             Float sent = relay.tracks.get(track);
@@ -288,13 +288,13 @@ public final class RadioSounds {
     // Jukebox in earshot of the capsule
     private static Optional<Playing> playing(ServerLevel level, AudioRecorder recorder) {
         Vec3 capsule = recorder.capsule();
-        int reach = Mth.ceil(Microphones.RANGE);
+        int reach = Mth.ceil(AudioRecorders.RANGE);
         BlockPos centre = BlockPos.containing(capsule);
         for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-reach, -reach, -reach), centre.offset(reach, reach, reach))) {
             if (level.isLoaded(pos) && level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox) {
                 JukeboxSongPlayer player = jukebox.getSongPlayer();
                 JukeboxSong song = player.getSong();
-                if (song != null && Microphones.hears(Microphones.shapes(level), capsule, recorder.getBlockPos(), Vec3.atCenterOf(pos), pos)) {
+                if (song != null && AudioRecorders.hears(AudioRecorders.shapes(level), capsule, recorder.getBlockPos(), Vec3.atCenterOf(pos), pos)) {
                     return Optional.of(new Playing(pos.immutable(), song, player.getTicksSinceSongStarted()));
                 }
             }

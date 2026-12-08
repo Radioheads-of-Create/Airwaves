@@ -15,8 +15,8 @@ import dev.radioheads.airwaves.api.radio.Modulation;
 import dev.radioheads.airwaves.api.radio.RadioStation;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.content.block.HfTransceiverBlock;
+import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.network.RadioNetwork;
-import dev.radioheads.airwaves.network.RadioVoice;
 import dev.radioheads.airwaves.registry.AirwaveDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -162,7 +162,7 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
     public void tick() {
         super.tick();
         if (this.level != null && !this.level.isClientSide) {
-            boolean speaking = transmits() && RadioVoice.speaking(id());
+            boolean speaking = transmits() && RadioAudio.speaking(id());
             BlockState state = getBlockState().setValue(HfTransceiverBlock.ACTIVE, transmits()).setValue(HfTransceiverBlock.ON_AIR, speaking);
             if (state != getBlockState()) {
                 this.level.setBlockAndUpdate(this.worldPosition, state);
@@ -235,7 +235,7 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
 
     @Override
     public boolean onAir() {
-        return transmits() && RadioVoice.speaking(id());
+        return transmits() && RadioAudio.speaking(id());
     }
 
     @Override

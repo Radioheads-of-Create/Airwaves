@@ -20,7 +20,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 @EventBusSubscriber(modid = Airwaves.MOD_ID)
-public final class RadioVoice {
+public final class RadioAudio {
     public static final float SPEAKER_RANGE = 24.0F;
     private static final double MIC_RANGE = 2.5;
     private static final long SPEAKING_HOLD_MS = 400L;
@@ -32,23 +32,23 @@ public final class RadioVoice {
 
     public record Feed(UUID station, @Nullable UUID microphone, List<Delivery> deliveries) {
         public void spoke() {
-            RadioVoice.spoke(this.station);
+            RadioAudio.spoke(this.station);
             if (this.microphone != null) {
-                RadioVoice.spoke(this.microphone);
+                RadioAudio.spoke(this.microphone);
             }
         }
     }
 
-    private record Source(RadioStation station, @Nullable UUID microphone, float gain) {}
+    public record Source(RadioStation station, @Nullable UUID source, float gain) {}
 
-    public record Delivery(UUID listener, UUID receiver, Vec3 speaker, RadioLinkPayload.Kind kind,
+    public record Delivery(UUID source, UUID listener, UUID receiver, Vec3 speaker, RadioLinkPayload.Kind kind,
                            double marginDb, boolean squelched, Holder<Modulation> modulation, float gain) {
         public boolean passes(UUID talker) {
             return CAPTURE.passes(this.receiver, talker, this.marginDb, this.modulation.value().captureDb(), System.currentTimeMillis());
         }
     }
 
-    private RadioVoice() {}
+    private RadioAudio() {}
 
     @Nullable
     public static Feed feedOf(UUID talker) {
@@ -84,7 +84,7 @@ public final class RadioVoice {
             return Optional.of(new Source(nearest, null, 1.0F));
         }
 
-        return Microphones.hearing(talker.level(), mouth, BlockPos.containing(mouth)).stream().findFirst()
+        return AudioRecorders.hearing(talker.level(), mouth, BlockPos.containing(mouth)).stream().findFirst()
                 .flatMap(microphone -> microphone.station().map(station -> new Source(station, microphone.id(), microphone.gain())));
     }
 
@@ -98,7 +98,7 @@ public final class RadioVoice {
             Vec3 speaker = receiver.position();
             for (ServerPlayer player : level.players()) {
                 if (player.position().closerThan(speaker, SPEAKER_RANGE)) {
-                    deliveries.add(new Delivery(player.getUUID(), receiver.id(), speaker, RadioLinkPayload.Kind.SINK,
+                    deliveries.add(new Delivery(station, player.getUUID(), receiver.id(), speaker, RadioLinkPayload.Kind.SINK,
                             route.marginDb(), squelched, receiver.modulation(), receiver.volume() * gain));
                 }
             }
@@ -130,7 +130,7 @@ public final class RadioVoice {
         for (ServerLevel level : event.getServer().getAllLevels()) {
             for (ServerPlayer talker : level.players()) {
                 sourceOf(talker, RadioNetwork.stations(level)).ifPresent(source -> {
-                    Feed feed = feed(level, source.station().id(), source.microphone(), source.gain());
+                    Feed feed = feed(level, source.station().id(), source.source(), source.gain());
                     next.put(talker.getUUID(), feed);
                     if (resend || !previous.containsKey(talker.getUUID())) {
                         sendLinks(level, talker.getUUID(), feed);

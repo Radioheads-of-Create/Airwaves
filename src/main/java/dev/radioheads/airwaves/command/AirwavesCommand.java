@@ -6,7 +6,6 @@ import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.api.audio.RadioAudio;
 import dev.radioheads.airwaves.api.link.LinkBudget;
 import dev.radioheads.airwaves.api.link.LinkEnd;
 import dev.radioheads.airwaves.api.link.RadioTerrain;
@@ -134,7 +133,7 @@ public final class AirwavesCommand {
         }
 
         Holder<SoundEvent> sound = Holder.direct(SoundEvent.createVariableRangeEvent(soundId));
-        RadioAudio.playAt(source.getLevel(), pos, sound, new Tuning(hertz, Holder.direct(band)), volume, pitch);
+        source.getLevel().playRadio(pos, sound, new Tuning(hertz, Holder.direct(band)), volume, pitch);
         send(source, "Broadcast %s at %s on %s, volume %.2f, pitch %.2f", soundId, band.display(hertz), bandId, volume, pitch);
         return Command.SINGLE_SUCCESS;
     }
@@ -153,7 +152,7 @@ public final class AirwavesCommand {
         }
 
         Holder<SoundEvent> sound = Holder.direct(SoundEvent.createVariableRangeEvent(soundId));
-        RadioAudio.playBetween(source.getLevel(), pos, sound, new Tuning(from, Holder.direct(band)), from, to, volume, pitch);
+        source.getLevel().playRadioBetween(pos, sound, new Tuning(from, Holder.direct(band)), from, to, volume, pitch);
         send(source, "Broadcast %s on %s–%s (%s), volume %.2f, pitch %.2f", soundId, band.display(from), band.display(to), bandId, volume, pitch);
         return Command.SINGLE_SUCCESS;
     }

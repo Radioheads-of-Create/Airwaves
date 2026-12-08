@@ -1,5 +1,6 @@
 package dev.radioheads.airwaves;
 
+import com.simibubi.create.stackoverride.CStackOverride;
 import dev.radioheads.airwaves.api.antenna.CompassPoint;
 import dev.radioheads.airwaves.api.util.Pair;
 import dev.radioheads.airwaves.integration.ponder.AirwavePonderTags;
@@ -191,6 +192,66 @@ public final class AirwaveLang extends Lang {
         add("tooltip.amount.remaining", "Remaining Amount: %s");
 
         addBasic("creative_tab.airwave_main", "Airwaves");
+
+        addBasic("block.airwaves.amethyst_lamp.tooltip.summary", "A combination of the _Comparator_ and _Copper Bulb_");
+        addBasic("block.airwaves.amethyst_lamp.tooltip.condition1", "When sneaking");
+        addBasic("block.airwaves.amethyst_lamp.tooltip.behaviour1", "Places with the _Input away_ from you");
+
+
+        //Added because the great devs of create aren't accepting my translation language suggestions
+
+
+        addBasic("ponder.ui.hold_to_ponder", "Hold [%1$s] to Ponder");
+        addBasic("ponder.ui.subject", "Subject of this scene");
+        addBasic("ponder.ui.pondering", "Pondering about...");
+        addBasic("ponder.ui.pondering_tag", "Pondering about...");
+        addBasic("ponder.ui.identify_mode", "Identify mode active.\nUnpause with [%1$s]");
+        addBasic("ponder.ui.associated", "Associated Entries");
+        addBasic("ponder.ui.close", "Close");
+        addBasic("ponder.ui.identify", "Identify");
+        addBasic("ponder.ui.next", "Next Scene");
+        addBasic("ponder.ui.next_up", "Up Next:");
+        addBasic("ponder.ui.previous", "Previous Scene");
+        addBasic("ponder.ui.replay", "Replay");
+        addBasic("ponder.ui.think_back", "Think Back");
+        addBasic("ponder.ui.slow_text", "Comfy Reading");
+        addBasic("ponder.ui.exit", "Exit");
+        addBasic("ponder.ui.welcome", "Welcome to Ponder");
+        addBasic("ponder.ui.categories", "Available Categories for %1$s");
+        addBasic("ponder.ui.index_description", "Click one of the icons below to learn about its associated Items and Blocks");
+        addBasic("ponder.ui.index_title", "Ponder Index");
+        addBasic("ponder.ponder.shared.sneak_and", "Sneak +");
+        addBasic("ponder.ponder.shared.ctrl_and", "Ctrl +");
+        addBasic("key.ponder.ponder", "Ponder");
+        addBasic("key.categories.ponder", "Ponder");
+
+        //ts doesn't work smh
+        //i can add items under create via the stackoverride but i can't frigging add a lang file
+
+        //TODO: make ts work
+
+        addBasic("create.tooltip.analogStrength", "Analog Strength: %1$s/15");
+        addBasic("create.tooltip.capacityProvided", "Kinetic Stress Capacity:");
+        addBasic("create.tooltip.capacityProvided.high", "Large");
+        addBasic("create.tooltip.capacityProvided.low", "Small");
+        addBasic("create.tooltip.capacityProvided.medium", "Medium");
+        addBasic("create.tooltip.generationSpeed", "Generates at %1$s %2$s");
+        addBasic("create.tooltip.holdForControls", "Hold [%1$s] for Controls");
+        addBasic("create.tooltip.holdForDescription", "Hold [%1$s] for Summary");
+        addBasic("create.tooltip.keyCtrl", "Ctrl");
+        addBasic("create.tooltip.keyShift", "Shift");
+        addBasic("create.tooltip.speedRequirement", "Speed Requirement:");
+        addBasic("create.tooltip.speedRequirement.fast", "Fast");
+        addBasic("create.tooltip.speedRequirement.medium", "Moderate");
+        addBasic("create.tooltip.speedRequirement.none", "None");
+        addBasic("create.tooltip.speedRequirement.slow", "Slow");
+        addBasic("create.tooltip.stressImpact", "Kinetic Stress Impact:");
+        addBasic("create.tooltip.stressImpact.high", "High");
+        addBasic("create.tooltip.stressImpact.low", "Low");
+        addBasic("create.tooltip.stressImpact.medium", "Moderate");
+        addBasic("create.tooltip.stressImpact.overstressed", "Overstressed");
+        addBasic("create.tooltip.up_to", "Up to %1$s");
+
 
         addAdvancement("root", "Airwaves", "It's Airwave time!");
         addAdvancement("cheater", "You feel a bitter taste in your mouth...", "You're free. Free at last");

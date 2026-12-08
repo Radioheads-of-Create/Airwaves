@@ -4,7 +4,6 @@ import dev.radioheads.airwaves.integration.ponder.AirwaveSceneBuilder;
 import dev.radioheads.airwaves.integration.ponder.elements.RadioWaveOverlay;
 import dev.radioheads.airwaves.registry.AirwaveItems;
 import net.createmod.catnip.math.Pointing;
-import net.createmod.catnip.theme.Color;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.WorldSectionElement;
@@ -13,7 +12,6 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.MinecartItem;
 import net.minecraft.world.phys.Vec3;
 
 public class RadioScenes {
