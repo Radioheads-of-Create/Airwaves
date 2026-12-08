@@ -215,6 +215,19 @@ public final class AirwaveLang extends Lang {
                 .header("Transceiver")
                 .tagTitle("Transceivers")
                 .generateLang();
+
+        PonderLang.create(AirwavePonderTags.TELEPHONE)
+                .header("Telephones")
+                .tagTitle("Telephones")
+                .text("This is a telephone")
+                .text("To use it, you need to do two things first...")
+                .text("1. Right-click the telephone with an earpiece to attach it")
+                .text("2. Connect the telephone to a telephone network")
+                .text("Now each telephone has a number you can call!")
+                .text("You can view the number by hovering over the earpiece with your mouse in your inventory")
+                .text("*RING, RING*")
+                .text("Hello?")
+                .generateLang();
     }
 
     private static void add(String key, String value) {
