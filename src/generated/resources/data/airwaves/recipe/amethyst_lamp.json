@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "airwaves:cut_amethyst"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "airwaves:silver_ingot"
+    }
+  },
+  "pattern": [
+    "AR ",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "airwaves:amethyst_lamp"
+  }
+}

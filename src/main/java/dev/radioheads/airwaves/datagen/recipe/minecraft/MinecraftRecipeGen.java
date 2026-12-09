@@ -117,6 +117,17 @@ public class MinecraftRecipeGen extends RecipeProvider {
                 .unlockedBy("has_empty_spool", has(AirwaveItems.EMPTY_SPOOL))
                 .save(out);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.AMETHYST_LAMP)
+                .pattern("AR ")
+                .pattern("S  ")
+                .define('A', AirwaveItems.CUT_AMETHYST)
+                .define('R', Items.REDSTONE)
+                .define('S', AirwaveItems.SILVER_INGOT)
+                .unlockedBy("has_cut_amethyst", has(AirwaveItems.CUT_AMETHYST))
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .unlockedBy("has_silver_ingot", has(AirwaveItems.SILVER_INGOT))
+                .save(out);
+
         createFoil(AirwaveItems.COPPER_FOIL, AirwaveMaterials.COPPER, out);
         createFoil(AirwaveItems.GOLD_FOIL, AirwaveMaterials.GOLD, out);
         createFoil(AirwaveItems.SILVER_FOIL, AirwaveMaterials.SILVER, out);
