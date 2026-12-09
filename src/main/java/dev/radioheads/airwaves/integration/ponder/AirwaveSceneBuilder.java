@@ -1,11 +1,7 @@
 package dev.radioheads.airwaves.integration.ponder;
 
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
-import dev.radioheads.airwaves.api.cable.CableLink;
-import dev.radioheads.airwaves.api.cable.CableNode;
-import dev.radioheads.airwaves.api.cable.CableTopology;
-import dev.radioheads.airwaves.api.cable.CableType;
-import dev.radioheads.airwaves.api.cable.Cables;
+import dev.radioheads.airwaves.api.cable.*;
 import dev.radioheads.airwaves.registry.AirwaveCableTypes;
 import net.createmod.ponder.api.level.PonderLevel;
 import net.createmod.ponder.api.scene.SceneBuilder;
