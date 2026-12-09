@@ -13,11 +13,15 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class FoilApplicationRenderer extends SafeBlockEntityRenderer<FoilApplicatorBlockEntity> {
+    private static final int MAX_FOIL_AMOUNT = 250;
+    private static final float MIN_RADIAL_SCALE = 0.3f;
+
     public FoilApplicationRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
@@ -47,12 +51,29 @@ public class FoilApplicationRenderer extends SafeBlockEntityRenderer<FoilApplica
 
         FoilType type = be.getFoilType();
         if (type != null) {
+            float radial = getRadialScale(be.getFoilAmount());
+            float[] scale = radialScaleVector(rollAxis, radial);
+
             SuperByteBuffer foil = CachedBuffers.partialFacing(AirwavePartialModels.FOIL_ROLL_BLOCK, blockState, facing);
             foil.translate(ox, oy, oz)
+                    .translate(0.5f, 0.5f, 0.5f)
+                    .scale(scale[0], scale[1], scale[2])
+                    .translate(-0.5f, -0.5f, -0.5f)
                     .rotateCentered(angle, rollAxis)
                     .light(light)
                     .color(type.color())
                     .renderInto(ms, buffer.getBuffer(RenderType.SOLID).setColor(type.color()));
         }
+    }
+
+    private static float getRadialScale(int amount) {
+        float fraction = Mth.clamp(amount / (float) MAX_FOIL_AMOUNT, 0f, 1f);
+        return Mth.clamp(Mth.sqrt(fraction), MIN_RADIAL_SCALE, 1f);
+    }
+
+    private static float[] radialScaleVector(Direction rollAxis, float radial) {
+        float sx = rollAxis.getStepX() != 0 ? 1f : radial;
+        float sz = rollAxis.getStepZ() != 0 ? 1f : radial;
+        return new float[] { sx, radial, sz };
     }
 }

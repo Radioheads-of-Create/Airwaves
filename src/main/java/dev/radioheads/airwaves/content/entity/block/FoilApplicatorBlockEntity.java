@@ -18,8 +18,10 @@ import com.simibubi.create.foundation.recipe.RecipeConditions;
 import com.simibubi.create.foundation.recipe.RecipeFinder;
 import dev.radioheads.airwaves.api.content.item.FoilItem;
 import dev.radioheads.airwaves.api.foil.FoilType;
+import dev.radioheads.airwaves.content.block.FoilApplicatorBlock;
 import dev.radioheads.airwaves.content.recipe.FoilApplicationRecipe;
 import dev.radioheads.airwaves.registry.AirwaveBlockEntities;
+import dev.radioheads.airwaves.registry.AirwaveDataComponents;
 import dev.radioheads.airwaves.registry.AirwaveRecipeTypes;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.VecHelper;
@@ -130,7 +132,7 @@ public class FoilApplicatorBlockEntity extends SmartBlockEntity implements IHave
     }
 
     public ProcessingResult onItemReceived(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
-        if (level == null || level.isClientSide || getSpeed() == 0 || getFoil().isEmpty())
+        if (level == null || level.isClientSide || getSpeed() == 0 || getFoil().isEmpty() || !isAlignedWithBelt())
             return PASS;
 
         Optional<FoilApplicationRecipe> recipe = findRecipe(transported.stack);
@@ -146,7 +148,7 @@ public class FoilApplicatorBlockEntity extends SmartBlockEntity implements IHave
     }
 
     public ProcessingResult onItemHeld(TransportedItemStack transported, TransportedItemStackHandlerBehaviour handler) {
-        if (level == null || currentRecipe == null || getSpeed() == 0 || getFoil().isEmpty()) {
+        if (level == null || currentRecipe == null || getSpeed() == 0 || getFoil().isEmpty() || !isAlignedWithBelt()) {
             currentRecipe = null;
             return PASS;
         }
@@ -171,8 +173,7 @@ public class FoilApplicatorBlockEntity extends SmartBlockEntity implements IHave
         }
 
         int remaining = transported.stack.getCount() - 1;
-        foilInventory.extractItem(0, 1, false);
-        setChanged();
+        consumeFoil(currentRecipe.getFoilUsage());
 
         if (remaining > 0) {
             TransportedItemStack held = transported.copy();
@@ -210,6 +211,7 @@ public class FoilApplicatorBlockEntity extends SmartBlockEntity implements IHave
                 .map(RecipeHolder::value)
                 .filter(recipe -> recipe instanceof FoilApplicationRecipe)
                 .map(recipe -> (FoilApplicationRecipe) recipe)
+                .filter(recipe -> getFoilAmount() >= recipe.getFoilUsage())
                 .filter(recipe -> recipe.matches(wrapper, level))
                 .filter(recipe -> filtering.test(recipe.getResultItem(level.registryAccess())))
                 .findFirst();
@@ -221,6 +223,36 @@ public class FoilApplicatorBlockEntity extends SmartBlockEntity implements IHave
 
     public ItemStack getFoil() {
         return foilInventory.getStackInSlot(0);
+    }
+
+    public int getFoilAmount() {
+        ItemStack foil = getFoil();
+        if (foil.isEmpty())
+            return 0;
+        return foil.getOrDefault(AirwaveDataComponents.FOIL_AMOUNT, 0);
+    }
+
+    private void consumeFoil(int amount) {
+        ItemStack foil = getFoil();
+        if (foil.isEmpty())
+            return;
+
+        int remaining = foil.getOrDefault(AirwaveDataComponents.FOIL_AMOUNT, 0) - amount;
+        if (remaining <= 0) {
+            foilInventory.extractItem(0, 1, false);
+        } else {
+            foil.set(AirwaveDataComponents.FOIL_AMOUNT, remaining);
+            foilInventory.setStackInSlot(0, foil);
+        }
+        setChanged();
+    }
+
+    private boolean isAlignedWithBelt() {
+        if (level == null || !(level.getBlockEntity(worldPosition.below()) instanceof BeltBlockEntity belt))
+            return false;
+
+        Direction facing = getBlockState().getValue(FoilApplicatorBlock.HORIZONTAL_FACING);
+        return belt.getMovementFacing().getOpposite() == facing;
     }
 
     @Nullable
