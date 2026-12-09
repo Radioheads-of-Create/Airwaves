@@ -78,7 +78,7 @@
   "airwaves.ponder.tag.hf_transceiver": "Приёмопередатчики",
   "airwaves.ponder.tag.radio": "Радио",
   "airwaves.ponder.tag.radio.description": "Всё про радио систему",
-  "airwaves.ponder.tag.telephone": "Telephones",
+  "airwaves.ponder.tag.telephone": "Телефоны",
   "airwaves.ponder.telephone.header": "Телефоны",
   "airwaves.ponder.telephone.text_1": "Это - телефон",
   "airwaves.ponder.telephone.text_2": "Чтобы его использовать, для начала надо сделать две вещи...",
@@ -182,7 +182,7 @@
   "item.airwaves.silver_spool": "Серебряная катушка",
   "item.airwaves.silver_wire": "Серебряная провод",
   "item.airwaves.small_capacitor": "Маленький конденсатор",
-  "item.airwaves.smd_resistor": "Smd Resistor",
+  "item.airwaves.smd_resistor": "Поверхностно монтирующийся резистор",
   "item.airwaves.speaker_cone": "Динамик",
   "item.airwaves.telephone_earpiece": "Телефонный наушник",
   "item.airwaves.transistor": "Транзистор"
