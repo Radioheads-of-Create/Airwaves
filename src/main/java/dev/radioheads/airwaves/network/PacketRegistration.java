@@ -13,7 +13,6 @@ public class PacketRegistration {
     public static void registerPayload(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
 
-        registrar.playToServer(TunePayload.TYPE, TunePayload.CODEC, TunePayload::onTune);
         registrar.playToServer(MicrophonePayload.TYPE, MicrophonePayload.CODEC, MicrophonePayload::onUse);
         registrar.playToServer(HfPanelPayload.TYPE, HfPanelPayload.CODEC, HfPanelPayload::onTurn);
         registrar.playToServer(TelephoneKeyPayload.TYPE, TelephoneKeyPayload.CODEC, TelephoneKeyPayload::onKey);

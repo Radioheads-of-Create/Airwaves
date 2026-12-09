@@ -4,11 +4,9 @@ import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.client.hf.HfTransceiverHud;
 import dev.radioheads.airwaves.client.telephone.TelephoneHud;
 import dev.radioheads.airwaves.content.block.HfTransceiverBlock;
-import dev.radioheads.airwaves.content.screen.TuningTableScreen;
 import dev.radioheads.airwaves.integration.ponder.AirwavePonderPlugin;
 import dev.radioheads.airwaves.registry.AirwaveBlocks;
 import dev.radioheads.airwaves.registry.AirwaveItems;
-import dev.radioheads.airwaves.registry.AirwaveMenuTypes;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
@@ -27,7 +25,6 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 public class AirwaveClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(AirwaveMenuTypes.TUNING_TABLE.get(), TuningTableScreen::new);
     }
 
     @SubscribeEvent

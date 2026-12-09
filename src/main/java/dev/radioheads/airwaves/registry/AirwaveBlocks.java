@@ -81,32 +81,6 @@ public final class AirwaveBlocks {
                     .build()
                     .register();
 
-    public static final BlockEntry<TuningTableBlock> TUNING_TABLE =
-            Airwaves.registrate().block("tuning_table", TuningTableBlock::new)
-                    .properties(p -> p
-                            .strength(2.5f)
-                            .mapColor(MapColor.WOOD)
-                            .sound(SoundType.WOOD)
-                            .noOcclusion()
-                    )
-                    .blockstate((ctx, prov) -> prov.getVariantBuilder(ctx.getEntry()).forAllStates(state -> {
-                        TuningTableBlock.Part part = state.getValue(TuningTableBlock.PART);
-                        Direction facing = state.getValue(TuningTableBlock.FACING);
-
-                        return new ConfiguredModel[] {
-                                new ConfiguredModel(
-                                        prov.models().getExistingFile(prov.modLoc("block/tuning_table/" + part.getSerializedName())),
-                                        0,
-                                        facing.get2DDataValue() * 90,
-                                        false
-                                )
-                        };
-                    }))
-                    .item(OldModelNotCompleteYetBlockItem::new)
-                    .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/tuning_table/center")))
-                    .build()
-                    .register();
-
     public static final BlockEntry<Block>
         SILVER_ORE = Airwaves.registrate().block("silver_ore", Block::new)
             .initialProperties(() -> Blocks.GOLD_ORE)
