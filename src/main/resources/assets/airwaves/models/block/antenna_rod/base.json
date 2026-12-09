@@ -1,5 +1,4 @@
 {
-	"format_version": "1.21.6",
 	"parent": "block/block",
 	"ambientocclusion": false,
 	"textures": {
@@ -39,12 +38,12 @@
 			"to": [10.5, 11, 10.5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 10.5, 8]},
 			"faces": {
-				"north": {"uv": [8, 0, 13, 1], "texture": "#rod"},
-				"east": {"uv": [8, 0, 13, 1], "texture": "#rod"},
-				"south": {"uv": [8, 0, 13, 1], "texture": "#rod"},
-				"west": {"uv": [8, 0, 13, 1], "texture": "#rod"},
-				"up": {"uv": [8, 0, 13, 5], "texture": "#rod"},
-				"down": {"uv": [8, 0, 13, 5], "texture": "#rod"}
+				"north": {"uv": [8, 11, 13, 12], "texture": "#base"},
+				"east": {"uv": [8, 11, 13, 12], "texture": "#base"},
+				"south": {"uv": [8, 11, 13, 12], "texture": "#base"},
+				"west": {"uv": [8, 11, 13, 12], "texture": "#base"},
+				"up": {"uv": [8, 11, 13, 16], "texture": "#base"},
+				"down": {"uv": [8, 11, 13, 16], "texture": "#base"}
 			}
 		},
 		{
@@ -213,12 +212,16 @@
 			"origin": [8, 8, 8],
 			"scope": 0,
 			"color": 0,
+			"display_anim_hand_role": "",
+			"display_anim_hand_generated": false,
 			"children": [
 				{
 					"name": "metal_part",
 					"origin": [8, 8, 8],
 					"scope": 0,
 					"color": 0,
+					"display_anim_hand_role": "",
+					"display_anim_hand_generated": false,
 					"children": [0, 1, 2]
 				},
 				{
@@ -226,6 +229,8 @@
 					"origin": [8, 8, 8],
 					"scope": 0,
 					"color": 0,
+					"display_anim_hand_role": "",
+					"display_anim_hand_generated": false,
 					"children": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 				}
 			]
