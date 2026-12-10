@@ -78,7 +78,7 @@
   "airwaves.ponder.tag.hf_transceiver": "Überträgigsgrät",
   "airwaves.ponder.tag.radio": "Radios",
   "airwaves.ponder.tag.radio.description": "Alles über's Radiosyschtem",
-  "airwaves.ponder.tag.telephone": "Telephones",
+  "airwaves.ponder.tag.telephone": "Telefon",
   "airwaves.ponder.telephone.header": "Telefon",
   "airwaves.ponder.telephone.text_1": "Das isch es Telefon",
   "airwaves.ponder.telephone.text_2": "Zum's benutze bruchsch du zerscht zwoi Sache...",
@@ -181,7 +181,7 @@
   "item.airwaves.silver_spool": "Silberschpuele",
   "item.airwaves.silver_wire": "Silberkabel",
   "item.airwaves.small_capacitor": "Chline Kondensator",
-  "item.airwaves.smd_resistor": "Smd Resistor",
+  "item.airwaves.smd_resistor": "SMD Widerschtand",
   "item.airwaves.speaker_cone": "Rednerglace",
   "item.airwaves.telephone_earpiece": "Telefon Ohrhörer",
   "item.airwaves.transistor": "Transischtor"
