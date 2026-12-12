@@ -72,7 +72,7 @@
   "airwaves.line.telephone_network": "Telefon Ağı",
   "airwaves.line.tx": "TX",
   "airwaves.microphone.output": "Çıkış: %s%%",
-  "airwaves.ponder.hf_transceiver.header": "Transceiver",
+  "airwaves.ponder.hf_transceiver.header": "Telsiz",
   "airwaves.ponder.radio.header": "Radio",
   "airwaves.ponder.radio.text_1": "insert text here",
   "airwaves.ponder.tag.hf_transceiver": "Transceivers",
