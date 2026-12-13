@@ -1,7 +1,7 @@
 package dev.radioheads.airwaves.network.payload;
 
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.content.item.CableCutterItem;
+import dev.radioheads.airwaves.api.cable.CableCutter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -26,7 +26,7 @@ public record CableCutPayload(BlockPos from, BlockPos to) implements CustomPacke
     public static void onCut(CableCutPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
-                CableCutterItem.cut(player, payload.from, payload.to);
+                CableCutter.cut(player, payload.from, payload.to);
             }
         });
     }
