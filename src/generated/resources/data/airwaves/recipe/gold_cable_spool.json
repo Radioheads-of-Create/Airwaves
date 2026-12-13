@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "S": {
+      "item": "airwaves:gold_spool"
+    }
+  },
+  "pattern": [
+    " K ",
+    "KSK",
+    " K "
+  ],
+  "result": {
+    "count": 1,
+    "id": "airwaves:gold_cable_spool"
+  }
+}
