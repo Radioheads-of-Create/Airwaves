@@ -4,7 +4,8 @@ import com.simibubi.create.content.equipment.blueprint.BlueprintOverlayRenderer;
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.cable.CableAim;
 import dev.radioheads.airwaves.api.content.item.CableItem;
-import dev.radioheads.airwaves.content.item.CableCutterItem;
+import dev.radioheads.airwaves.api.cable.CableCutter;
+import dev.radioheads.airwaves.api.item.ICutCables;
 import dev.radioheads.airwaves.network.payload.CableCutPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -46,7 +47,7 @@ public final class CableCutterAim {
 
         LocalPlayer player = minecraft.player;
         ClientLevel level = minecraft.level;
-        if (player == null || level == null || minecraft.isPaused() || player.isSpectator() || !CableCutterItem.holding(player)) {
+        if (player == null || level == null || minecraft.isPaused() || player.isSpectator() || !CableCutter.holding(player)) {
             return;
         }
 
@@ -81,7 +82,7 @@ public final class CableCutterAim {
     @SubscribeEvent
     public static void cut(InputEvent.InteractionKeyMappingTriggered event) {
         LocalPlayer player = Minecraft.getInstance().player;
-        if (!event.isUseItem() || target == null || player == null || !(player.getItemInHand(event.getHand()).getItem() instanceof CableCutterItem)) {
+        if (!event.isUseItem() || target == null || player == null || !(player.getItemInHand(event.getHand()).getItem() instanceof ICutCables)) {
             return;
         }
         event.setCanceled(true);
