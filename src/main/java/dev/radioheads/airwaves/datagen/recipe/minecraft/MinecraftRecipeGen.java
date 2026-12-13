@@ -1,5 +1,6 @@
 package dev.radioheads.airwaves.datagen.recipe.minecraft;
 
+import com.simibubi.create.AllBlocks;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.data.AirwaveMaterials;
 import dev.radioheads.airwaves.registry.AirwaveBlocks;
@@ -126,6 +127,63 @@ public class MinecraftRecipeGen extends RecipeProvider {
                 .unlockedBy("has_cut_amethyst", has(AirwaveItems.CUT_AMETHYST))
                 .unlockedBy("has_redstone", has(Items.REDSTONE))
                 .unlockedBy("has_silver_ingot", has(AirwaveItems.SILVER_INGOT))
+                .save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.BRASS_INSULATOR)
+                .pattern(" S ")
+                .pattern(" C ")
+                .define('C', AllBlocks.BRASS_CASING)
+                .define('S', AllBlocks.SHAFT)
+                .unlockedBy("has_shaft", has(AllBlocks.SHAFT))
+                .unlockedBy("has_brass_casing", has(AllBlocks.BRASS_CASING))
+                .save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.ANDESITE_INSULATOR)
+                .pattern(" S ")
+                .pattern(" C ")
+                .define('C', AllBlocks.ANDESITE_CASING)
+                .define('S', AllBlocks.SHAFT)
+                .unlockedBy("has_shaft", has(AllBlocks.SHAFT))
+                .unlockedBy("has_andesite_casing", has(AllBlocks.ANDESITE_CASING))
+                .save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.SILVER_INSULATOR)
+                .pattern(" S ")
+                .pattern(" C ")
+                .define('C', AirwaveBlocks.SILVER_CASING)
+                .define('S', AllBlocks.SHAFT)
+                .unlockedBy("has_shaft", has(AllBlocks.SHAFT))
+                .unlockedBy("has_silver_casing", has(AirwaveBlocks.SILVER_CASING))
+                .save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveItems.SILVER_CABLE_SPOOL)
+                .pattern(" K ")
+                .pattern("KSK")
+                .pattern(" K ")
+                .define('K', Items.DRIED_KELP)
+                .define('S', AirwaveItems.SILVER_SPOOL)
+                .unlockedBy("has_dried_kelp", has(Items.DRIED_KELP))
+                .unlockedBy("has_silver_spool", has(AirwaveItems.SILVER_SPOOL))
+                .save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveItems.GOLD_CABLE_SPOOL)
+                .pattern(" K ")
+                .pattern("KSK")
+                .pattern(" K ")
+                .define('K', Items.DRIED_KELP)
+                .define('S', AirwaveItems.GOLD_SPOOL)
+                .unlockedBy("has_dried_kelp", has(Items.DRIED_KELP))
+                .unlockedBy("has_gold_spool", has(AirwaveItems.GOLD_SPOOL))
+                .save(out);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveItems.COPPER_CABLE_SPOOL)
+                .pattern(" K ")
+                .pattern("KSK")
+                .pattern(" K ")
+                .define('K', Items.DRIED_KELP)
+                .define('S', AirwaveItems.COPPER_SPOOL)
+                .unlockedBy("has_dried_kelp", has(Items.DRIED_KELP))
+                .unlockedBy("has_copper_spool", has(AirwaveItems.COPPER_SPOOL))
                 .save(out);
 
         createFoil(AirwaveItems.COPPER_FOIL, AirwaveMaterials.COPPER, out);

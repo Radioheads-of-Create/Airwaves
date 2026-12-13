@@ -43,7 +43,8 @@ public class AirwaveCreativeTabs {
                         List.of(AirwaveBlocks.TELEPHONE, AirwaveItems.TELEPHONE_EARPIECE, AirwaveItems.CAN),
                         List.of(AirwaveBlocks.COPPER_ANTENNA_ROD, AirwaveBlocks.GOLD_ANTENNA_ROD, AirwaveBlocks.SILVER_ANTENNA_ROD,
                                 AirwaveBlocks.COPPER_ROD_BASE, AirwaveBlocks.GOLD_ROD_BASE, AirwaveBlocks.SILVER_ROD_BASE,
-                                AirwaveBlocks.ANDESITE_INSULATOR, AirwaveBlocks.BRASS_INSULATOR, AirwaveItems.CABLE_CUTTER))),
+                                AirwaveBlocks.ANDESITE_INSULATOR, AirwaveBlocks.BRASS_INSULATOR, AirwaveBlocks.SILVER_INSULATOR,
+                                AirwaveItems.CABLE_CUTTER))),
                 new Section("raw_materials", List.of(
                         List.of(AirwaveBlocks.SILVER_ORE, AirwaveItems.RAW_SILVER, AirwaveItems.SILVER_INGOT, AirwaveItems.SILVER_NUGGET, AirwaveBlocks.SILVER_BLOCK, AirwaveItems.SILVER_SHEET),
                         List.of(AirwaveItems.CUT_AMETHYST, AirwaveItems.ROCK_SALT),

@@ -1,6 +1,7 @@
 package dev.radioheads.airwaves.registry;
 
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import com.simibubi.create.foundation.data.AssetLookup;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
@@ -8,10 +9,7 @@ import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.cable.CableType;
 import dev.radioheads.airwaves.api.content.item.*;
 import dev.radioheads.airwaves.api.data.CapacitorData;
-import dev.radioheads.airwaves.content.item.CableCutterItem;
-import dev.radioheads.airwaves.content.item.EmptySpoolItem;
-import dev.radioheads.airwaves.content.item.FieldManualItem;
-import dev.radioheads.airwaves.content.item.TelephoneEarpieceItem;
+import dev.radioheads.airwaves.content.item.*;
 import dev.radioheads.airwaves.data.AirwaveMaterials;
 import dev.radioheads.airwaves.data.AirwaveTags;
 import net.minecraft.core.component.DataComponents;
@@ -27,6 +25,12 @@ import java.util.function.Supplier;
 
 public final class AirwaveItems {
     private AirwaveItems() {}
+
+    public static final ItemEntry<SilverWrenchItem>
+            SILVER_WRENCH = Airwaves.registrate().item("silver_wrench", SilverWrenchItem::new)
+            .properties(p -> p.stacksTo(1))
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("item/" + ctx.getName() + "/item")))
+            .register();
 
     public static final ItemEntry<Item>
             CUT_AMETHYST = Airwaves.registrate().item("cut_amethyst", Item::new)
@@ -53,7 +57,7 @@ public final class AirwaveItems {
 
     public static final ItemEntry<Item>
             CAN = Airwaves.registrate().item("can", Item::new)
-                .properties(p -> p.stacksTo(69420))
+                .properties(p -> p.stacksTo(16))
                 .model(NonNullBiConsumer.noop())
                 .register();
 

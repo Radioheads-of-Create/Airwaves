@@ -1,7 +1,9 @@
 {
+	"format_version": "26.3",
+	"credit": "Made by @BallsLikeCosmicBalls",
 	"textures": {
-		"insulator": "airwaves:block/insulator/insulator_silver",
-		"particle": "#insulator"
+		"particle": "airwaves:block/insulator/insulator_silver",
+		"insulator": "#insulator"
 	},
 	"elements": [
 		{
@@ -76,5 +78,39 @@
 				"down": {"uv": [8, 1, 4, 5], "texture": "#insulator"}
 			}
 		}
-	]
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0, 1.25, 1],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0, 1.25, 1],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"firstperson_righthand": {
+			"translation": [0, 6.25, 0]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, 6.25, 0]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"gui": {
+			"rotation": [22.5, 45, 0],
+			"translation": [0, 2.5, 0]
+		},
+		"head": {
+			"translation": [0, 22.5, 0],
+			"scale": [2, 2, 2]
+		},
+		"fixed": {
+			"translation": [0, 3, -2]
+		},
+		"on_shelf": {
+			"translation": [0, 0.5, -2]
+		}
+	}
 }
