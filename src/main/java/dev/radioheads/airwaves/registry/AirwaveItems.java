@@ -30,6 +30,7 @@ public final class AirwaveItems {
             SILVER_WRENCH = Airwaves.registrate().item("silver_wrench", SilverWrenchItem::new)
             .properties(p -> p.stacksTo(1))
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("item/" + ctx.getName() + "/item")))
+            .tag(Tags.Items.TOOLS_WRENCH)
             .register();
 
     public static final ItemEntry<Item>
