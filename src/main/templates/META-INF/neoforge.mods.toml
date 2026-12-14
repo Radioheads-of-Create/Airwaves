@@ -6,7 +6,7 @@ license="${mod_license}"
 
 [[mods]]
 
-modId="${mod_id}"
+modId="airwaves"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="Radioheads of Create"
@@ -17,75 +17,82 @@ An entire radio system for Minecraft
 '''
 
 [[mixins]]
-config="${mod_id}.mixins.json"
+config="airwaves.mixins.json"
 
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="neoforge"
     type="required"
     versionRange="[${neo_version},)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="create"
     type="required"
     versionRange="[6.0.10,6.1.0)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="voicechat"
     type="required"
     versionRange="[1.21.1-${svc_version},)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="curios"
     type="optional"
     versionRange="[${curios_version},)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="sable"
     type="optional"
     versionRange="[${sable_version},)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="jei"
     type="optional"
     versionRange="[19.0,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="computercraft"
     type="optional"
     versionRange="[${cc_tweaked_version},)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
     modId="kubejs"
     type="optional"
     versionRange="[${kubejs_version},)"
     ordering="NONE"
     side="BOTH"
 
-#[[dependencies.${mod_id}]]
+[[dependencies.airwaves]]
+    modId="kubejs_create"
+    type="optional"
+    versionRange="[${kubejs_create_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+#[[dependencies.airwaves]]
 #    modId="createoreexcavation"
 #    type="optional"
 #    versionRange="[coe_version,)"

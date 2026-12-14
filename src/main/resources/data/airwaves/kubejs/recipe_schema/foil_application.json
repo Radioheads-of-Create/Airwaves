@@ -1,0 +1,20 @@
+{
+  "parent": "airwaves:base/processing_with_time",
+  "recipe_factory": "airwaves:processing",
+  "keys": [
+    {
+      "name": "foil_usage",
+      "type": "int",
+      "optional": 0,
+      "excluded": true,
+      "function_names": ["foilUsage"]
+    }
+  ],
+  "constructors": [
+    { "keys": ["results", "ingredients"] },
+    { "keys": ["results", "ingredients", "processing_time"] }
+  ],
+  "merge": {
+    "keys": true
+  }
+}

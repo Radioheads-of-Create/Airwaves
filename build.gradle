@@ -133,19 +133,22 @@ dependencies {
         }
     })
 
+    // Create
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
+    // Curios
     compileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api")
     localRuntime("top.theillusivec4.curios:curios-neoforge:${curios_version}")
 
+    // Simple Voice Chat
     implementation("de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}")
-
     runtimeOnly("maven.modrinth:9eGKb6K1:neoforge-1.21.1-${voicechat_api_version}")
 
+    // JEI
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
@@ -153,12 +156,17 @@ dependencies {
     compileOnly("maven.modrinth:gu7yAYhd:1ewzHZYg")
     localRuntime("maven.modrinth:gu7yAYhd:1ewzHZYg")
 
-    //localRuntime("dev.metallurgists:rutile:${minecraft_version}-${rutile_version}")
-    localRuntime("me.djtheredstoner:DevAuth-neoforge:1.2.1")
-
+    // KubeJS
     compileOnly("dev.latvian.mods:kubejs-neoforge:$kubejs_version")
     localRuntime("dev.latvian.mods:kubejs-neoforge:$kubejs_version")
     interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:$kubejs_version")
+
+    // KubeJS Create
+    compileOnly("dev.latvian.mods:kubejs-create-neoforge:$kubejs_create_version") { transitive = false }
+    localRuntime("dev.latvian.mods:kubejs-create-neoforge:$kubejs_create_version") { transitive = false }
+
+    //localRuntime("dev.metallurgists:rutile:${minecraft_version}-${rutile_version}")
+    localRuntime("me.djtheredstoner:DevAuth-neoforge:1.2.1")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -176,7 +184,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             svc_version            : voicechat_api_version,
             jei_version            : jei_version,
             cc_tweaked_version     : cc_tweaked_version,
-            kubejs_version         : kubejs_version
+            kubejs_version         : kubejs_version,
+            kubejs_create_version : kubejs_create_version,
             // coe_version            : coe_version
     ]
     inputs.properties replaceProperties
