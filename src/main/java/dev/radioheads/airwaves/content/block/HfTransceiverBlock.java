@@ -49,6 +49,7 @@ public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEnt
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
     public enum Finish implements StringRepresentable {
+        ANDESITE,
         BRASS,
         BLACK;
 
@@ -177,9 +178,7 @@ public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEnt
     }
 
     public static ItemStack withFinish(ItemStack stack, Finish finish) {
-        if (finish != Finish.BRASS) {
-            stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(FINISH, finish));
-        }
+        stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(FINISH, finish));
         return stack;
     }
 }
