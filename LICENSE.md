@@ -1,57 +1,41 @@
-# License Overview
-## Assets License (All Rights Reserved)
+# Copyright (c) 2026 Radioheads of Create. All Rights Reserved.
 
-All Rights Reserved
+### Definitions
+- 'relevant/respective online forum': The software's official issue tracker or the questions channel on the Radioheads of Creates' Discord server.
+- 'the repository': The software's official GitHub repository.
+- 'code': Any file under `src/main/java`/`src/main/resources/data`/`src/generated/resources/data`.
+- 'assets': Any file under `src/main/resources/assets`/`src/generated/resources/assets`, or the software's logo.
+- 'machine learning algorithms': including but not limited to artificial intelligence, natural language processing, or data mining.
+- 'Contributing Guidelines': `CONTRIBUTING.md` file located in the root folder.
+- 'Agent Instructions': `AGENTS.md` file located in the root folder.
 
-Copyright (c) The Radioheads Team / The Radioheads of Create
+## You may
 
-This license applies to any files under the following directories:
+- Include this mod in any modpack, public or private, free or paid. Credit is appreciated but not required.
+- Include this mod as a dependency in your own mod.
+- Use the mod for personal play.
+- Read the source code on the repository.
 
-- ./src/main/resources/assets/
+## You may not, without permission
 
----
+- Modify, fork, or distribute derivative works.
+- Re-upload the mod jar outside modpack contexts.
+- Reuse the code (in whole or in part) in other projects.
+- Reuse assets in other projects.
 
-## Code License (MIT NON-AI)
+## You may not
 
-All other files are licensed under the MIT NON-AI License:
+- Use this software for the purpose of training or improving machine learning algorithms.
+- Include this software in any dataset used for training or improving machine learning algorithms.
+- If permission is given to modify, fork, or distribute derivative works, develop modifications of this software with or with assistance from machine learning algorithms.
+- If permission is given to modify, fork, or distribute derivative works, redistribute modifications without also including the original Contributing Guidelines and Agent Instructions.
 
-Copyright (c) The Radioheads Team / The Radioheads of Create
+## You must
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"),
-to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+- If permission is given to modify, fork, or distribute derivative works, maintain an open source GitHub repository containing all code and assets relating to your modification of this software.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+## Asking for permission
 
-In addition, the following restrictions apply:
+For any permission request, open a request in the relevant/respective online forum.
 
-1. The Software and any modifications made to it may not be used for training or improving machine learning algorithms,
-including but not limited to artificial intelligence, natural language processing, or data mining. This condition applies to any derivatives,
-modifications, or updates based on the Software code. Any usage of the Software in an AI-training dataset is considered a breach of this Licence.
-
-2. The Software may not be included in any dataset used for training or improving machine learning algorithms,
-including but not limited to artificial intelligence, natural language processing, or data mining.
-
-3. All forks of this software must abide by our contributing guidelines, as seen on our repository, as if their purpose is for contribution to the main repository.
-
-4. Any person or organisation found to violate these restrictions will be subject to legal action and may be held liable
-for any damages resulting from such use.
-
-5. Permitted distribution. The Software, in whole or in part and in original or modified form,
-may be distributed only:
-(a) through the official Maven repository of The Radioheads Team;
-(b) through CurseForge (curseforge.com) and Modrinth (modrinth.com); and
-(c) as part of modpacks, provided the Software is included without removing its copyright notice or this license.
-No person or organisation may upload, host, mirror, or otherwise distribute the Software or any
-derivative through any other website, service, repository, or medium without prior written permission
-from the copyright holders.
-
-6. Attribution. Every distribution, including of modified versions, must keep the copyright notice and this
-license intact. No person may present the Software, or a modified version of it, as their own original work
-or as the work of anyone other than the copyright holders and contributors. Modified versions must be clearly
-identified as modified and must not use the Radiohead's name or branding to imply endorsement.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
-OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Do not send a private message to a single member of our team asking for permission, as the subject may require input from multiple members.
