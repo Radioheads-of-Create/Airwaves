@@ -129,7 +129,7 @@ public class MinecraftRecipeGen extends RecipeProvider {
                 .unlockedBy("has_silver_ingot", has(AirwaveItems.SILVER_INGOT))
                 .save(out);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.BRASS_INSULATOR)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.BRASS_INSULATOR.asStack(2))
                 .pattern(" S ")
                 .pattern(" C ")
                 .define('C', AllBlocks.BRASS_CASING)
@@ -138,7 +138,7 @@ public class MinecraftRecipeGen extends RecipeProvider {
                 .unlockedBy("has_brass_casing", has(AllBlocks.BRASS_CASING))
                 .save(out);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.ANDESITE_INSULATOR)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.ANDESITE_INSULATOR.asStack(2))
                 .pattern(" S ")
                 .pattern(" C ")
                 .define('C', AllBlocks.ANDESITE_CASING)
@@ -147,7 +147,7 @@ public class MinecraftRecipeGen extends RecipeProvider {
                 .unlockedBy("has_andesite_casing", has(AllBlocks.ANDESITE_CASING))
                 .save(out);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.SILVER_INSULATOR)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AirwaveBlocks.SILVER_INSULATOR.asStack(2))
                 .pattern(" S ")
                 .pattern(" C ")
                 .define('C', AirwaveBlocks.SILVER_CASING)
