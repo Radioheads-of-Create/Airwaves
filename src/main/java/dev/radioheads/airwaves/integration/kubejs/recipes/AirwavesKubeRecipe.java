@@ -27,7 +27,7 @@ public final class AirwavesKubeRecipe extends KubeRecipe {
     // item output
     // fluid output
     private static final Map<String, Shape> SHAPES = Map.of(
-            "foil_application", new Shape(range(1), range(0), range(1), range(0), true, false)
+            "foil_application", new Shape(range(2), range(0), range(1), range(0), true, false)
     );
 
     @Override
