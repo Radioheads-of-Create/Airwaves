@@ -53,31 +53,35 @@ public final class AirwaveBlocks {
             Airwaves.registrate().block("amethyst_lamp", AmethystLampBlock::new)
                     .initialProperties(() -> Blocks.COPPER_BULB)
                     .lang("Amethyst Lamp")
-                    .blockstate((ctx, prov) ->  prov.getVariantBuilder(ctx.get())
+                    .blockstate((ctx, prov) -> prov.getVariantBuilder(ctx.get())
                             .forAllStates(state -> {
-                                boolean LIT = state.getValue(AmethystLampBlock.LIT);
-                                boolean POWERED = state.getValue(AmethystLampBlock.POWERED);
-                                Direction FACING = state.getValue(AmethystLampBlock.FACING);
+                                boolean lit = state.getValue(AmethystLampBlock.LIT);
+                                boolean powered = state.getValue(AmethystLampBlock.POWERED);
+                                Direction facing = state.getValue(AmethystLampBlock.FACING);
 
-                                String name1 = "block/amethyst_lamp";
-                                String name2 = (LIT ? "_lit" : "") + (POWERED ? "_powered" : "");
+                                String base = "block/amethyst_lamp/";
+                                String suffix = (lit ? "_lit" : "") + (powered ? "_powered" : "");
+                                String name = suffix.isEmpty() ? "amethyst_lamp" : "amethyst_lamp" + suffix;
+
                                 ModelFile model = prov.models().cube(
-                                        name1 + name2,
-                                        prov.modLoc(name1 + "_back" + name2),
-                                        prov.modLoc(name1 + "_front" + name2),
-                                        prov.modLoc(name1 + "_side" + name2),
-                                        prov.modLoc(name1 + "_side" + name2),
-                                        prov.modLoc(name1 + "_side" + name2),
-                                        prov.modLoc(name1 + "_side" + name2)
-                                ).texture("particle", name1 + "_side" + name2);
+                                        base + name,
+                                        prov.modLoc(base + "back" + suffix),
+                                        prov.modLoc(base + "front" + suffix),
+                                        prov.modLoc(base + "side" + suffix),
+                                        prov.modLoc(base + "side" + suffix),
+                                        prov.modLoc(base + "side" + suffix),
+                                        prov.modLoc(base + "side" + suffix)
+                                ).texture("particle", prov.modLoc(base + "side" + suffix));
 
                                 return ConfiguredModel.builder()
                                         .modelFile(model)
-                                        .rotationX(FACING == Direction.DOWN ? 0 : FACING == Direction.UP ? 180 : 270)
-                                        .rotationY(FACING.getAxis().isVertical() ? 0 : (((int) FACING.toYRot()) + 180) % 360)
+                                        .rotationX(facing == Direction.DOWN ? 0 : facing == Direction.UP ? 180 : 270)
+                                        .rotationY(facing.getAxis().isVertical() ? 0
+                                                : ((int) facing.toYRot() + 180) % 360)
                                         .build();
                             }))
                     .item()
+                    .model((ctx, prov) -> {})
                     .build()
                     .register();
 
