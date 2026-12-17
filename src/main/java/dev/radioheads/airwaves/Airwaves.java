@@ -84,7 +84,7 @@ public class Airwaves {
 
     private static void check() {
         if (Minecraft.getInstance().getResourceManager().getResource(asResource("coconut.jpg")).isEmpty()) {
-            System.exit(0);
+            LOGGER.error("Unable to locate coconut.jpg");
         }
     }
 
