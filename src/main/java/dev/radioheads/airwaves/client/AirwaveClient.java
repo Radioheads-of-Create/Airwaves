@@ -3,7 +3,7 @@ package dev.radioheads.airwaves.client;
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.client.hf.HfTransceiverHud;
 import dev.radioheads.airwaves.client.telephone.TelephoneHud;
-import dev.radioheads.airwaves.content.block.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
 import dev.radioheads.airwaves.integration.ponder.AirwavePonderPlugin;
 import dev.radioheads.airwaves.registry.AirwaveBlocks;
 import dev.radioheads.airwaves.registry.AirwaveItems;

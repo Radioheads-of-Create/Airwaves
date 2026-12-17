@@ -2,6 +2,7 @@ package dev.radioheads.airwaves.content.block;
 
 import com.mojang.serialization.MapCodec;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
+import dev.radioheads.airwaves.content.block.microphone.AbstractMicrophoneBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.phys.Vec3;
 

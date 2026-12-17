@@ -12,6 +12,8 @@ import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.content.block.*;
+import dev.radioheads.airwaves.content.block.microphone.MicrophoneBlock;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
 import dev.radioheads.airwaves.content.entity.block.TransmitterBlockEntity;
 import dev.radioheads.airwaves.content.item.OldModelNotCompleteYetBlockItem;
 import dev.radioheads.airwaves.content.item.RadioItem;

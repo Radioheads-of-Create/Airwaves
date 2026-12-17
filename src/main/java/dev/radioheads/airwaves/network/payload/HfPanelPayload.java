@@ -1,7 +1,7 @@
 package dev.radioheads.airwaves.network.payload;
 
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.content.block.HfTransceiverControl;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverControl;
 import dev.radioheads.airwaves.content.entity.block.HfTransceiverBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;

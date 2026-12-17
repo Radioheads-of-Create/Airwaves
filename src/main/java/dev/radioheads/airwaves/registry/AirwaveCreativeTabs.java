@@ -4,7 +4,7 @@ import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.content.block.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;

@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.content.block;
+package dev.radioheads.airwaves.content.block.transceiver;
 
 import com.simibubi.create.AllItems;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
@@ -6,6 +6,7 @@ import dev.radioheads.airwaves.api.content.item.CableItem;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.api.registry.radio.RadioBandEntry;
 import dev.radioheads.airwaves.api.util.Vec3Util;
+import dev.radioheads.airwaves.content.block.CabledKineticBlock;
 import dev.radioheads.airwaves.content.entity.block.HfTransceiverBlockEntity;
 import dev.radioheads.airwaves.registry.AirwaveBlockEntities;
 import net.minecraft.core.BlockPos;
