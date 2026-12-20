@@ -14,7 +14,8 @@ import dev.radioheads.airwaves.api.link.LinkEnd;
 import dev.radioheads.airwaves.api.radio.Modulation;
 import dev.radioheads.airwaves.api.radio.RadioStation;
 import dev.radioheads.airwaves.api.radio.Tuning;
-import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.CabledKineticBlock;
+import dev.radioheads.airwaves.content.block.transmitter.AbstractTransmitterBlock;
 import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.network.RadioNetwork;
 import dev.radioheads.airwaves.registry.AirwaveDataComponents;
@@ -58,8 +59,8 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
         setLazyTickRate(ANTENNA_SCAN_TICKS);
     }
 
-    private HfTransceiverBlock block() {
-        return (HfTransceiverBlock) getBlockState().getBlock();
+    protected AbstractTransmitterBlock<?> block() {
+        return (AbstractTransmitterBlock<?>) getBlockState().getBlock();
     }
 
     protected int powerSteps() {
@@ -74,7 +75,7 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
         this.power = new ScrollValueBehaviour(Component.translatable("airwaves.transmitter.power"), this,
-                new CenteredSideValueBoxTransform((state, direction) -> direction == state.getValue(HfTransceiverBlock.HORIZONTAL_FACING).getOpposite()));
+                new CenteredSideValueBoxTransform((state, direction) -> direction == state.getValue(AbstractTransmitterBlock.HORIZONTAL_FACING).getOpposite()));
         this.power.between(1, powerSteps());
         this.power.value = Math.max(1, powerSteps() / 10);
         this.power.withFormatter(step -> step * block().ratedWatts() / powerSteps() + " W");
@@ -162,9 +163,16 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
         super.tick();
         if (this.level != null && !this.level.isClientSide) {
             boolean speaking = transmits() && RadioAudio.speaking(id());
-            BlockState state = getBlockState().setValue(HfTransceiverBlock.ACTIVE, transmits()).setValue(HfTransceiverBlock.ON_AIR, speaking);
-            if (state != getBlockState()) {
-                this.level.setBlockAndUpdate(this.worldPosition, state);
+            BlockState state = getBlockState();
+            BlockState updated = state;
+            if (state.hasProperty(CabledKineticBlock.ACTIVE)) {
+                updated = updated.setValue(CabledKineticBlock.ACTIVE, transmits());
+            }
+            if (state.hasProperty(AbstractTransmitterBlock.ON_AIR)) {
+                updated = updated.setValue(AbstractTransmitterBlock.ON_AIR, speaking);
+            }
+            if (updated != state) {
+                this.level.setBlockAndUpdate(this.worldPosition, updated);
             }
         }
     }
@@ -196,7 +204,7 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
 
     @Override
     public LinkEnd linkEnd(double mhz, double heightBlocks, Vec3 toward) {
-        return this.aerial.linkEnd(watts(), this.feed.lossDb(mhz), this.feed.noiseFigureDb(mhz, NOISE_FIGURE_DB), heightBlocks, mhz, toward);
+        return this.aerial.linkEnd(watts(), this.feed.lossDb(mhz), this.feed.noiseFigureDb(mhz, noiseFigureDb()), heightBlocks, mhz, toward);
     }
 
     protected boolean powered() {
@@ -235,6 +243,10 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
     @Override
     public boolean onAir() {
         return transmits() && RadioAudio.speaking(id());
+    }
+
+    protected double noiseFigureDb() {
+        return NOISE_FIGURE_DB;
     }
 
     @Override

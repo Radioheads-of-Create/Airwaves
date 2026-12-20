@@ -4,14 +4,12 @@ import com.simibubi.create.AllItems;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.api.content.item.CableItem;
 import dev.radioheads.airwaves.api.radio.RadioBand;
-import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.api.util.Vec3Util;
-import dev.radioheads.airwaves.content.block.CabledKineticBlock;
+import dev.radioheads.airwaves.content.block.transmitter.AbstractTransmitterBlock;
 import dev.radioheads.airwaves.content.entity.block.HfTransceiverBlockEntity;
 import dev.radioheads.airwaves.registry.AirwaveBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -31,7 +29,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -47,8 +44,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 @NothingNullByDefault
-public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEntity> {
-    public static final BooleanProperty ON_AIR = BooleanProperty.create("on_air");
+public class HfTransceiverBlock extends AbstractTransmitterBlock<HfTransceiverBlockEntity> {
     public static final EnumProperty<Finish> FINISH = EnumProperty.create("finish", Finish.class);
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
@@ -63,28 +59,15 @@ public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEnt
         }
     }
 
-    private final int ratedWatts;
-    private final Supplier<RadioBand> band;
-
     public HfTransceiverBlock(Properties properties, int ratedWatts, Supplier<RadioBand> band) {
-        super(properties);
-        this.ratedWatts = ratedWatts;
-        this.band = band;
+        super(properties, ratedWatts, band);
         registerDefaultState(defaultBlockState().setValue(ON_AIR, false).setValue(FINISH, Finish.BRASS));
-    }
-
-    public int ratedWatts() {
-        return this.ratedWatts;
-    }
-
-    public Tuning defaultTuning() {
-        return new Tuning(this.band.get().defaultHertz(), Holder.direct(this.band.get()));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(ON_AIR, FINISH);
+        builder.add(FINISH);
     }
 
     @Override
