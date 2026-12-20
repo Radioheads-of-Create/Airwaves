@@ -185,5 +185,7 @@
   "item.airwaves.smd_resistor": "Smd Resistor",
   "item.airwaves.speaker_cone": "Lautschprechermembran",
   "item.airwaves.telephone_earpiece": "Telephone Earpiece",
-  "item.airwaves.transistor": "Transistor"
+  "item.airwaves.transistor": "Transistor",
+  "advancement.airwaves.nostalgic": "A blast from a long forgotten past",
+  "advancement.airwaves.nostalgic.description": "Craft Chromatic Alloy using a long forgotten technique"
 }
