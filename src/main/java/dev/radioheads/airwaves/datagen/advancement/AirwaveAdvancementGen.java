@@ -1,5 +1,6 @@
 package dev.radioheads.airwaves.datagen.advancement;
 
+import com.simibubi.create.AllItems;
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.registry.AirwaveBlocks;
@@ -129,6 +130,21 @@ public final class AirwaveAdvancementGen extends AdvancementProvider {
                     .requirements(AdvancementRequirements.anyOf(List.of("get_creative_cable_spool", "get_creative_foil", "get_creative_spool", "get_creative_wire")))
                     .build(Airwaves.asResource("cheater"));
             saver.accept(cheater);
+
+            AdvancementHolder nostalgic = Advancement.Builder.advancement()
+                    .parent(root)
+                    .display(
+                            AllItems.CHROMATIC_COMPOUND,
+                            Component.translatable("advancement.airwaves.nostalgic"),
+                            Component.translatable("advancement.airwaves.nostalgic.description"),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            true
+                    ).addCriterion("get_chromatic_compound", InventoryChangeTrigger.TriggerInstance.hasItems(AllItems.CHROMATIC_COMPOUND))
+                    .build(Airwaves.asResource("chromatic_compound"));
+            saver.accept(nostalgic);
         }
     }
 }
