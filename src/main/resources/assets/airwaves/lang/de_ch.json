@@ -185,5 +185,7 @@
   "item.airwaves.smd_resistor": "SMD Widerschtand",
   "item.airwaves.speaker_cone": "Rednerglace",
   "item.airwaves.telephone_earpiece": "Telefon Ohrhörer",
-  "item.airwaves.transistor": "Transischtor"
+  "item.airwaves.transistor": "Transischtor",
+  "advancement.airwaves.nostalgic": "A blast from a long forgotten past",
+  "advancement.airwaves.nostalgic.description": "Craft Chromatic Alloy using a long forgotten technique"
 }
