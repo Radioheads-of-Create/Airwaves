@@ -13,7 +13,8 @@ import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.content.block.*;
 import dev.radioheads.airwaves.content.block.microphone.MicrophoneBlock;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.am.AmTransmitterBlock;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverBlock;
 import dev.radioheads.airwaves.content.entity.block.TransmitterBlockEntity;
 import dev.radioheads.airwaves.content.item.OldModelNotCompleteYetBlockItem;
 import dev.radioheads.airwaves.content.item.RadioItem;
@@ -161,8 +162,37 @@ public final class AirwaveBlocks {
                                             .include(AirwaveDataComponents.TUNING))))))
             .register();
 
+    public static final BlockEntry<AmTransmitterBlock> AM_TRANSMITTER = Airwaves.registrate()
+            .block("am_transmitter", properties -> new AmTransmitterBlock(properties, 100))
+            .initialProperties(SharedProperties::softMetal)
+            .properties(BlockBehaviour.Properties::noOcclusion)
+            .transform(pickaxeOnly())
+            .blockstate((ctx, prov) -> prov.getVariantBuilder(ctx.getEntry()).forAllStates(state -> new ConfiguredModel[] {
+                    new ConfiguredModel(
+                            prov.models().getExistingFile(prov.modLoc("block/am_transmitter/transmitter")),
+                            0,
+                            yRotation(state.getValue(AmTransmitterBlock.HORIZONTAL_FACING)),
+                            false
+                    )
+            }))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> TransmitterBlockEntity.BASE_STRESS))
+            .item(RadioItem::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/am_transmitter/transmitter"))
+                    .override()
+                    .model(prov.getExistingFile(prov.modLoc("block/am_transmitter/transmitter")))
+                    .end())
+            .build()
+            .loot((tables, block) -> tables.add(block, LootTable.lootTable()
+                    .withPool(LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .when(ExplosionCondition.survivesExplosion())
+                            .add(LootItem.lootTableItem(block.asItem())
+                                    .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                            .include(AirwaveDataComponents.TUNING))))))
+            .lang("AM Transmitter")
+            .register();
+
     public static final BlockEntry<TransmitterBlock>
-            AM_TRANSMITTER = registerIncompleteTransmitter("am_transmitter", "AM Transmitter", "transmitter"),
             FM_TRANSMITTER = registerIncompleteTransmitter("fm_transmitter", "FM Transmitter", "transmitter"),
             VHF_BASE_STATION = registerIncompleteTransmitter("vhf_base_station", "VHF Base Station", "base_station"),
             UHF_BASE_STATION = registerIncompleteTransmitter("uhf_base_station", "UHF Base Station", "base_station"),

@@ -9,6 +9,7 @@ import dev.radioheads.airwaves.client.render.microphone.MicrophoneRenderer;
 import dev.radioheads.airwaves.client.render.telephone.TelephoneRenderer;
 import dev.radioheads.airwaves.client.render.transmitter.TransmitterVisual;
 import dev.radioheads.airwaves.content.entity.block.*;
+import dev.radioheads.airwaves.content.entity.block.transceiver.am.AmTransmitterBlockEntity;
 
 public final class AirwaveBlockEntities {
     private AirwaveBlockEntities() {}
@@ -38,6 +39,11 @@ public final class AirwaveBlockEntities {
             .visual(() -> TransmitterVisual::new)
             .validBlock(AirwaveBlocks.HF_TRANSCEIVER::get)
             .renderer(() -> HfTransceiverRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<AmTransmitterBlockEntity> AM_TRANSMITTER = Airwaves.registrate().blockEntity("am_transmitter", AmTransmitterBlockEntity::new)
+            .visual(() -> TransmitterVisual::new)
+            .validBlock(AirwaveBlocks.AM_TRANSMITTER::get)
             .register();
 
     public static final BlockEntityEntry<MicrophoneBlockEntity> MICROPHONE = Airwaves.registrate().blockEntity("microphone", MicrophoneBlockEntity::new)
