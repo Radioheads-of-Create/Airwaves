@@ -14,7 +14,7 @@ import dev.radioheads.airwaves.api.link.LinkEnd;
 import dev.radioheads.airwaves.api.radio.Modulation;
 import dev.radioheads.airwaves.api.radio.RadioStation;
 import dev.radioheads.airwaves.api.radio.Tuning;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverBlock;
 import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.network.RadioNetwork;
 import dev.radioheads.airwaves.registry.AirwaveDataComponents;

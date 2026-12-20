@@ -2,9 +2,9 @@ package dev.radioheads.airwaves.client.hf;
 
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.content.item.CableItem;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverControl;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverHints;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverControl;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverHints;
 import dev.radioheads.airwaves.content.entity.block.HfTransceiverBlockEntity;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;

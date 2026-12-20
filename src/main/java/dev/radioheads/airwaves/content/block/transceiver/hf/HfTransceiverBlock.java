@@ -1,16 +1,17 @@
-package dev.radioheads.airwaves.content.block.transceiver;
+package dev.radioheads.airwaves.content.block.transceiver.hf;
 
 import com.simibubi.create.AllItems;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.api.content.item.CableItem;
+import dev.radioheads.airwaves.api.radio.RadioBand;
 import dev.radioheads.airwaves.api.radio.Tuning;
-import dev.radioheads.airwaves.api.registry.radio.RadioBandEntry;
 import dev.radioheads.airwaves.api.util.Vec3Util;
 import dev.radioheads.airwaves.content.block.CabledKineticBlock;
 import dev.radioheads.airwaves.content.entity.block.HfTransceiverBlockEntity;
 import dev.radioheads.airwaves.registry.AirwaveBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -43,6 +44,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Supplier;
 
 @NothingNullByDefault
 public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEntity> {
@@ -62,9 +64,9 @@ public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEnt
     }
 
     private final int ratedWatts;
-    private final RadioBandEntry band;
+    private final Supplier<RadioBand> band;
 
-    public HfTransceiverBlock(Properties properties, int ratedWatts, RadioBandEntry band) {
+    public HfTransceiverBlock(Properties properties, int ratedWatts, Supplier<RadioBand> band) {
         super(properties);
         this.ratedWatts = ratedWatts;
         this.band = band;
@@ -76,7 +78,7 @@ public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEnt
     }
 
     public Tuning defaultTuning() {
-        return new Tuning(this.band.get().defaultHertz(), this.band);
+        return new Tuning(this.band.get().defaultHertz(), Holder.direct(this.band.get()));
     }
 
     @Override

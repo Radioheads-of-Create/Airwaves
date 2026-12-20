@@ -2,8 +2,8 @@ package dev.radioheads.airwaves.registry;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverControl;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverControl;
 
 import java.util.EnumMap;
 import java.util.HashMap;

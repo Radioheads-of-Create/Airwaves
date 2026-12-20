@@ -1,8 +1,8 @@
 package dev.radioheads.airwaves.client.hf;
 
 import dev.radioheads.airwaves.Airwaves;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverControl;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverControl;
 import dev.radioheads.airwaves.network.payload.HfPanelPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.block.state.BlockState;

@@ -6,7 +6,7 @@ import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.api.render.SafeCableNodeRenderer;
 import dev.radioheads.airwaves.client.cable.CableRenderer;
 import dev.radioheads.airwaves.content.block.TelephoneBlock;
-import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverPanel;
+import dev.radioheads.airwaves.content.block.transceiver.hf.HfTransceiverPanel;
 import dev.radioheads.airwaves.content.entity.block.TelephoneBlockEntity;
 import dev.radioheads.airwaves.content.telephone.EarpieceBinding;
 import dev.radioheads.airwaves.integration.sable.blocks.CableNodeSable;
