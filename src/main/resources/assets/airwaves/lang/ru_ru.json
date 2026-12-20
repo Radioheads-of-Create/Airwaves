@@ -185,5 +185,7 @@
   "item.airwaves.smd_resistor": "Поверхностно монтирующийся резистор",
   "item.airwaves.speaker_cone": "Динамик",
   "item.airwaves.telephone_earpiece": "Телефонный наушник",
-  "item.airwaves.transistor": "Транзистор"
+  "item.airwaves.transistor": "Транзистор",
+  "advancement.airwaves.nostalgic": "A blast from a long forgotten past",
+  "advancement.airwaves.nostalgic.description": "Craft Chromatic Alloy using a long forgotten technique"
 }
