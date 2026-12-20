@@ -132,6 +132,6 @@ public class AmethystLampBlock extends WrenchableDirectionalBlock {
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return level.getBlockState(pos).getValue(LIT) ? 15 : 0;
+        return state.getValue(LIT) ? 15 : 0;
     }
 }
