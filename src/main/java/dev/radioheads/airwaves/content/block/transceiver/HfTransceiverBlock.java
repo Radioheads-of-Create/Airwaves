@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.content.block;
+package dev.radioheads.airwaves.content.block.transceiver;
 
 import com.simibubi.create.AllItems;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
@@ -6,6 +6,7 @@ import dev.radioheads.airwaves.api.content.item.CableItem;
 import dev.radioheads.airwaves.api.radio.Tuning;
 import dev.radioheads.airwaves.api.registry.radio.RadioBandEntry;
 import dev.radioheads.airwaves.api.util.Vec3Util;
+import dev.radioheads.airwaves.content.block.CabledKineticBlock;
 import dev.radioheads.airwaves.content.entity.block.HfTransceiverBlockEntity;
 import dev.radioheads.airwaves.registry.AirwaveBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -129,9 +131,22 @@ public class HfTransceiverBlock extends CabledKineticBlock<HfTransceiverBlockEnt
         return HfTransceiverPanel.controlAt(state.getValue(HORIZONTAL_FACING), pos, hit);
     }
 
+    //TODO
+    // There should be a better way to make this work
+    // But it works
+    private static final Map<ItemLike, Finish> FINISH_MAP = Map.of(
+            Items.BLACK_DYE, Finish.BLACK,
+            AllItems.BRASS_SHEET, Finish.BRASS,
+            AllItems.ANDESITE_ALLOY, Finish.ANDESITE
+    );
+
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        Finish finish = stack.is(Items.BLACK_DYE) ? Finish.BLACK : AllItems.BRASS_SHEET.isIn(stack) ? Finish.BRASS : null;
+        Finish finish = FINISH_MAP.entrySet().stream()
+                .filter(entry -> stack.is(entry.getKey().asItem()))
+                .map(Map.Entry::getValue)
+                .findFirst()
+                .orElse(null);
         if (finish != null && state.getValue(FINISH) != finish) {
             if (!level.isClientSide) {
                 level.setBlockAndUpdate(pos, state.setValue(FINISH, finish));

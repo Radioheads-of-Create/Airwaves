@@ -14,7 +14,7 @@ import dev.radioheads.airwaves.api.link.LinkEnd;
 import dev.radioheads.airwaves.api.radio.Modulation;
 import dev.radioheads.airwaves.api.radio.RadioStation;
 import dev.radioheads.airwaves.api.radio.Tuning;
-import dev.radioheads.airwaves.content.block.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
 import dev.radioheads.airwaves.network.RadioAudio;
 import dev.radioheads.airwaves.network.RadioNetwork;
 import dev.radioheads.airwaves.registry.AirwaveDataComponents;
@@ -121,11 +121,11 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
         }
     }
 
-    private boolean scanAntenna() {
-        if (this.level == null) return false;
+    private void scanAntenna() {
+        if (this.level == null) return;
         Cables.Survey survey = Cables.survey(this.level, pos -> Cables.node(this.level, pos), this.level::isLoaded, this.worldPosition);
         if (!survey.complete()) {
-            return false;
+            return;
         }
 
         Optional<Cables.Feed> feed = survey.feed();
@@ -138,7 +138,6 @@ public abstract class TransmitterBlockEntity extends KineticBlockEntity implemen
         if (changed) {
             sendData();
         }
-        return true;
     }
 
     @Override

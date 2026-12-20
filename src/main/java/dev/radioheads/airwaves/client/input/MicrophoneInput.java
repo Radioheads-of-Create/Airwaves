@@ -3,7 +3,7 @@ package dev.radioheads.airwaves.client.input;
 import com.simibubi.create.AllItems;
 import dev.radioheads.airwaves.Airwaves;
 import dev.radioheads.airwaves.api.content.item.CableItem;
-import dev.radioheads.airwaves.content.block.MicrophoneBlockLike;
+import dev.radioheads.airwaves.content.block.microphone.MicrophoneBlockLike;
 import dev.radioheads.airwaves.network.payload.MicrophonePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

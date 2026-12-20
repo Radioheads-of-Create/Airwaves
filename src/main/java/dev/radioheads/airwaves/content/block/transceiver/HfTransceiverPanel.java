@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.content.block;
+package dev.radioheads.airwaves.content.block.transceiver;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

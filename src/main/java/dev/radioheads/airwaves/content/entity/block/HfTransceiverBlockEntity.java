@@ -4,10 +4,10 @@ import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollVa
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;
 import dev.radioheads.airwaves.api.antenna.AntennaProfile;
 import dev.radioheads.airwaves.api.util.Vec3Util;
-import dev.radioheads.airwaves.content.block.HfTransceiverBlock;
-import dev.radioheads.airwaves.content.block.HfTransceiverControl;
-import dev.radioheads.airwaves.content.block.HfTransceiverHints;
-import dev.radioheads.airwaves.content.block.HfTransceiverPanel;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverBlock;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverControl;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverHints;
+import dev.radioheads.airwaves.content.block.transceiver.HfTransceiverPanel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;

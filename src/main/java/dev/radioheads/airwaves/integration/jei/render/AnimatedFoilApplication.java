@@ -22,7 +22,7 @@ public class AnimatedFoilApplication extends AnimatedKinetics {
         matrixStack.translate(xOffset, yOffset, 0.0);
         if (shadow)
             AllGuiTextures.JEI_SHADOW.render(graphics, -16, 13);
-        matrixStack.translate(-2.0, 18.0, 0.0);
+        matrixStack.translate(0.0, 10.0, 5.0);
         int scale = 22;
 
         GuiGameElement.of(AirwaveBlocks.FOIL_APPLICATOR.getDefaultState().setValue(FoilApplicatorBlock.HORIZONTAL_FACING, Direction.NORTH))
@@ -33,15 +33,11 @@ public class AnimatedFoilApplication extends AnimatedKinetics {
         blockElement(AllPartialModels.BELT_END)
                 .rotateBlock(22.5, 22.5, 0.0)
                 .scale(scale)
-                .render(graphics);
-
-        blockElement(shaft(Direction.Axis.X))
-                .rotateBlock(22.5, 22.5, 0.0)
-                .scale(scale)
+                .atLocal(0.1, 0.9, 0)
                 .render(graphics);
 
         blockElement(AirwavePartialModels.FOIL_ROLL)
-                .atLocal(-0.5, -0.7, 0)
+                .atLocal(-0.15, -0.1, 0)
                 .rotateBlock(22.5, 22.5, 0.0)
                 .scale(scale)
                 .render(graphics);

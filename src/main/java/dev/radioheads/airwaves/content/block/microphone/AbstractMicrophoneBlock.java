@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.content.block;
+package dev.radioheads.airwaves.content.block.microphone;
 
 import com.simibubi.create.foundation.block.IBE;
 import dev.radioheads.airwaves.api.cable.Cables;

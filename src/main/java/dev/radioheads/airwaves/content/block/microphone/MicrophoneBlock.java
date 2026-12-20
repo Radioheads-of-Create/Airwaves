@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.content.block;
+package dev.radioheads.airwaves.content.block.microphone;
 
 import com.mojang.serialization.MapCodec;
 import dev.radioheads.airwaves.api.annotations.NothingNullByDefault;

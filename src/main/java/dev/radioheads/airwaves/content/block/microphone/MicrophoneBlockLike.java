@@ -1,4 +1,4 @@
-package dev.radioheads.airwaves.content.block;
+package dev.radioheads.airwaves.content.block.microphone;
 
 import dev.radioheads.airwaves.api.util.Vec3Util;
 import net.minecraft.core.BlockPos;
