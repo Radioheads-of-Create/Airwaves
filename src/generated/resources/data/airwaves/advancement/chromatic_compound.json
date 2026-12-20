@@ -16,6 +16,7 @@
     "description": {
       "translate": "advancement.airwaves.nostalgic.description"
     },
+    "hidden": true,
     "icon": {
       "count": 1,
       "id": "create:chromatic_compound"
