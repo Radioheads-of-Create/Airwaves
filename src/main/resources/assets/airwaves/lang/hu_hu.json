@@ -61,7 +61,7 @@
   "airwaves.hf_transceiver.sql": "Squelch",
   "airwaves.hf_transceiver.sql.level": "Squelch %s%%",
   "airwaves.hf_transceiver.sql.open": "Squelch OPEN",
-  "airwaves.hf_transceiver.up": "Band UP",
+  "airwaves.hf_transceiver.up": "Sáv FEL",
   "airwaves.hf_transceiver.vfo": "Tuning DIAL",
   "airwaves.hf_transceiver.vfo.fast": "Tuning FAST",
   "airwaves.hf_transceiver.vfo.fine": "Tuning FINE",
