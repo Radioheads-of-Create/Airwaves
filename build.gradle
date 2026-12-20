@@ -10,13 +10,13 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-def ci = System.getenv("CI") != null && System.getenv("CI").toBoolean()
-def release = System.getenv("RELEASE") != null && System.getenv("RELEASE").toBoolean()
-def snapshot = ci && !release
+def ci = System.getenv("CI")?.toBoolean() ?: false
 def buildNumber = System.getenv("MOD_BUILD_NUMBER")
-def baseVersion = "${minecraft_version}-${mod_version}"
 
-version = snapshot ? "${baseVersion}-build.${buildNumber}" : baseVersion
+version = ci && buildNumber
+        ? "${mod_version}-build.${buildNumber}"
+        : mod_version
+
 group = mod_group_id
 
 sourceSets.main.resources {
@@ -32,7 +32,7 @@ repositories {
     maven { url = "https://maven.ryanhcode.dev/releases" }
     maven { url = 'https://maven.maxhenkel.de/repository/public' }
     maven { url = "https://maven.blamejared.com/" }
-    maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1"}
+    maven { url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1" }
 
     exclusiveContent {
         forRepository {
@@ -178,14 +178,14 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,
-            mod_version            : mod_version,
+            mod_version            : project.version.toString(),
             curios_version         : curios_version,
             sable_version          : sable_version,
             svc_version            : voicechat_api_version,
             jei_version            : jei_version,
             cc_tweaked_version     : cc_tweaked_version,
             kubejs_version         : kubejs_version,
-            kubejs_create_version : kubejs_create_version,
+            kubejs_create_version  : kubejs_create_version
             // coe_version            : coe_version
     ]
     inputs.properties replaceProperties
@@ -204,6 +204,7 @@ publishing {
             artifactId = mod_id
         }
     }
+
     repositories {
         maven {
             name = "KryMaven"
@@ -213,6 +214,7 @@ publishing {
                 password = "${findProperty("kry.maven.token") ?: System.getenv("KRY_MAVEN_TOKEN")}"
             }
         }
+
         maven {
             name = "KrySnapshotMaven"
             url = uri("https://maven.metallurgists.dev/snapshots")
