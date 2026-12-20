@@ -1,0 +1,33 @@
+{
+  "parent": "airwaves:root",
+  "criteria": {
+    "get_chromatic_compound": {
+      "conditions": {
+        "items": [
+          {
+            "items": "create:chromatic_compound"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.airwaves.nostalgic.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:chromatic_compound"
+    },
+    "title": {
+      "translate": "advancement.airwaves.nostalgic"
+    }
+  },
+  "requirements": [
+    [
+      "get_chromatic_compound"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
