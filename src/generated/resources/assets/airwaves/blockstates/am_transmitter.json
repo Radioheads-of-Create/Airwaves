@@ -1,18 +1,63 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "airwaves:block/transmitter/on",
+    "active=false,facing=east,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter",
       "y": 90
     },
-    "facing=north": {
-      "model": "airwaves:block/transmitter/on"
+    "active=false,facing=east,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 90
     },
-    "facing=south": {
-      "model": "airwaves:block/transmitter/on",
+    "active=false,facing=north,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter"
+    },
+    "active=false,facing=north,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter"
+    },
+    "active=false,facing=south,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter",
       "y": 180
     },
-    "facing=west": {
-      "model": "airwaves:block/transmitter/on",
+    "active=false,facing=south,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 180
+    },
+    "active=false,facing=west,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 270
+    },
+    "active=false,facing=west,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 270
+    },
+    "active=true,facing=east,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 90
+    },
+    "active=true,facing=east,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 90
+    },
+    "active=true,facing=north,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter"
+    },
+    "active=true,facing=north,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter"
+    },
+    "active=true,facing=south,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 180
+    },
+    "active=true,facing=south,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 180
+    },
+    "active=true,facing=west,on_air=false": {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "y": 270
+    },
+    "active=true,facing=west,on_air=true": {
+      "model": "airwaves:block/am_transmitter/transmitter",
       "y": 270
     }
   }

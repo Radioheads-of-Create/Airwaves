@@ -2,8 +2,8 @@
 	"format_version": "1.9.0",
 	"texture_size": [32, 32],
 	"textures": {
-		"0": "block/am_transmitter_brass",
-		"particle": "block/am_transmitter_brass"
+		"0": "airwaves:block/am_transmitter/brass",
+		"particle": "airwaves:block/am_transmitter/brass"
 	},
 	"elements": [
 		{

@@ -1,3 +1,9 @@
 {
-  "parent": "airwaves:block/transmitter/on"
+  "parent": "airwaves:block/am_transmitter/transmitter",
+  "overrides": [
+    {
+      "model": "airwaves:block/am_transmitter/transmitter",
+      "predicate": {}
+    }
+  ]
 }
