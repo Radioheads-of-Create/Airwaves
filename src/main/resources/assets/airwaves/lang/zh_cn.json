@@ -17,7 +17,7 @@
   "airwaves.antenna.whip": "鞭状天线%s格",
   "airwaves.antenna.yagi": "八木天线%s振子",
   "airwaves.cable.already_linked": "它们已经连接过了！",
-  "airwaves.cable.cleared": "已清除所选择的区域.",
+  "airwaves.cable.cleared": "已清除所选择的区域。",
   "airwaves.cable.connected": "已连接！",
   "airwaves.cable.cut": "线缆已剪断！",
   "airwaves.cable.length": "长度:%s格",
